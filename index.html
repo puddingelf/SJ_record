@@ -297,9 +297,7 @@
       gap: 8px; align-items: center; padding: 7px 10px; border-radius: 12px;
       background: rgba(255, 255, 255, 0.55); margin-bottom: 6px; font-size: 0.84rem;
     }
-    .order-item-row.is-received {
-      opacity: 0.82;
-    }
+    .order-item-row.is-received { opacity: 0.82; }
     .item-check {
       width: 18px;
       height: 18px;
@@ -395,6 +393,7 @@
       <div class="toolbar">
         <button class="btn btn-primary" id="addBtn" onclick="openPrimaryModal()">＋ 新增演唱會</button>
         <button class="btn" onclick="showCover()">📕 封面</button>
+        <button class="btn" onclick="openYearReviewModal()">🎉 年度回顧</button>
         <button class="btn" onclick="openModal('helpModal')">❓ 使用說明</button>
         <button class="btn" onclick="openModal('backupModal')">💾 匯出 / 匯入</button>
         <button class="btn" onclick="openSettingsModal()">⚙️ 設定</button>
@@ -444,7 +443,6 @@
         <button class="sub-tab-btn" data-ctab="upcoming" onclick="switchConcertSubTab('upcoming')">⏳ Upcoming (<span id="upcomingCount">0</span>)</button>
         <button class="sub-tab-btn" data-ctab="details" onclick="switchConcertSubTab('details')">📝 紀錄明細</button>
         <button class="sub-tab-btn" data-ctab="stats" onclick="switchConcertSubTab('stats')">📊 統計排行</button>
-        <button class="sub-tab-btn" data-ctab="review" onclick="switchConcertSubTab('review')">🎉 年度回顧</button>
       </div>
 
       <div class="filter-row" id="concertFilters">
@@ -460,7 +458,6 @@
       <div id="cPanel-upcoming" class="hidden"></div>
       <div id="cPanel-details" class="hidden"></div>
       <div id="cPanel-stats" class="hidden"></div>
-      <div id="cPanel-review" class="hidden"></div>
     </section>
 
     <!-- ===== MAIN TAB 2: MD ===== -->
@@ -488,7 +485,6 @@
         <button class="sub-tab-btn" data-mtab="received" onclick="switchMdSubTab('received')">✅ 已收貨</button>
         <button class="sub-tab-btn" data-mtab="pending" onclick="switchMdSubTab('pending')">⏳ 待收貨</button>
         <button class="sub-tab-btn" data-mtab="stats" onclick="switchMdSubTab('stats')">📊 統計排行</button>
-        <button class="sub-tab-btn" data-mtab="review" onclick="switchMdSubTab('review')">🎉 年度回顧</button>
       </div>
 
       <div class="filter-row glass" id="mdFilters" style="padding:10px 12px;">
@@ -506,7 +502,6 @@
 
       <div id="mPanel-list" class="orders-list"></div>
       <div id="mPanel-stats" class="hidden"></div>
-      <div id="mPanel-review" class="hidden"></div>
     </section>
   </main>
 
@@ -516,6 +511,27 @@
   </div>
 
   <!-- ===== MODALS ===== -->
+  <div class="modal-backdrop" id="yearReviewModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🎉 年度回顧</h2>
+        <button class="close-x" onclick="closeModal('yearReviewModal')">×</button>
+      </div>
+      <div class="main-tabs" style="margin-bottom:14px;">
+        <button class="main-tab-btn active" id="yrTabConcerts" onclick="renderYearReview('concerts')">
+          <img src="Sjbomb_1.GIF" alt="Concert" /> 演唱會回顧
+        </button>
+        <button class="main-tab-btn" id="yrTabMd" onclick="renderYearReview('md')">
+          <img src="Sjbomb_2.GIF" alt="MD" /> MD 回顧
+        </button>
+      </div>
+      <div id="yearReviewBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModal('yearReviewModal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="concertModal">
     <div class="modal">
       <div class="modal-head">
@@ -622,11 +638,12 @@
         <button class="close-x" onclick="closeModal('helpModal')">×</button>
       </div>
       <div style="font-size:0.88rem;line-height:1.7;">
-        <p><strong>1. 兩個大 Tab：</strong>上方可隨時切換「<strong>演唱會</strong>」同「<strong>周邊 / MD</strong>」，每個 Tab 入面都有獨立嘅統計排行同年度回顧。</p>
-        <p><strong>2. MD 一鍵收貨：</strong>每個細項前面都有個剔選格，剔選即自動轉為「<strong>已收到</strong>」，取消即返去「<strong>待收貨</strong>」。</p>
-        <p><strong>3. 自動分類 Upcoming：</strong>演唱會日期大於今日就會自動放入「Upcoming」並顯示倒數橫幅。</p>
-        <p><strong>4. 總花費私隱保護：</strong>預設以 <code>****</code> 遮住，撳眼仔掣先顯示銀碼。</p>
-        <p><strong>5. 備份與轉機：</strong>資料只儲於你部裝置瀏覽器入面，建議定期撳「💾 匯出 / 匯入」下載 <code>.json</code> 備份。</p>
+        <p><strong>1. 兩個大 Tab：</strong>上方可隨時切換「<strong>演唱會</strong>」同「<strong>周邊 / MD</strong>」。</p>
+        <p><strong>2. 年度回顧：</strong>喺頂部工具列撳「<strong>🎉 年度回顧</strong>」，入到去可以切換睇 <strong>演唱會回顧</strong> 或 <strong>MD 回顧</strong>。</p>
+        <p><strong>3. MD 一鍵收貨：</strong>每個細項前面都有個剔選格，剔選即自動轉為「<strong>已收到</strong>」，取消即返去「<strong>待收貨</strong>」。</p>
+        <p><strong>4. 自動分類 Upcoming：</strong>演唱會日期大於今日就會自動放入「Upcoming」並顯示倒數橫幅。</p>
+        <p><strong>5. 總花費私隱保護：</strong>預設以 <code>****</code> 遮住，撳眼仔掣先顯示銀碼。</p>
+        <p><strong>6. 備份與轉機：</strong>資料只儲於你部裝置瀏覽器入面，建議定期撳「💾 匯出 / 匯入」下載 <code>.json</code> 備份。</p>
       </div>
       <div class="modal-actions">
         <button class="btn btn-primary" onclick="closeModal('helpModal')">明啦！關閉</button>
@@ -878,10 +895,10 @@
     function switchConcertSubTab(sub) {
       concertSubTab = sub;
       document.querySelectorAll('[data-ctab]').forEach(b => b.classList.toggle('active', b.dataset.ctab === sub));
-      ['posters', 'upcoming', 'details', 'stats', 'review'].forEach(p => {
+      ['posters', 'upcoming', 'details', 'stats'].forEach(p => {
         document.getElementById(`cPanel-${p}`).classList.toggle('hidden', p !== sub);
       });
-      document.getElementById('concertFilters').classList.toggle('hidden', sub === 'stats' || sub === 'review');
+      document.getElementById('concertFilters').classList.toggle('hidden', sub === 'stats');
     }
 
     function switchMdSubTab(sub) {
@@ -891,7 +908,6 @@
       document.getElementById('mdFilters').classList.toggle('hidden', !isList);
       document.getElementById('mPanel-list').classList.toggle('hidden', !isList);
       document.getElementById('mPanel-stats').classList.toggle('hidden', sub !== 'stats');
-      document.getElementById('mPanel-review').classList.toggle('hidden', sub !== 'review');
       renderMd();
     }
 
@@ -1019,19 +1035,6 @@
         <div class="record-card glass"><h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🎤 演出單位排行</h3>${rankHtml(uCounts, '場', true)}</div>
         <div class="record-card glass"><h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🗺️ 地區排行</h3>${rankHtml(rCounts, '場', false)}</div>
       </div>`;
-
-      const byYr = {};
-      doneList.forEach(c => { const y = (c.date || '未知').slice(0, 4); (byYr[y] ||= []).push(c); });
-      document.getElementById('cPanel-review').innerHTML = Object.keys(byYr).length
-        ? Object.entries(byYr).sort((a, b) => b[0].localeCompare(a[0])).map(([y, arr]) => {
-            const sp = arr.reduce((s, c) => s + Number(c.price || 0), 0);
-            const locs = [...new Set(arr.map(c => c.region).filter(Boolean))].join('、') || '—';
-            return `<div class="record-card glass" style="margin-bottom:10px;">
-              <h3 style="color:var(--sapphire-dark);">🎉 ${y} 年演唱會回顧</h3>
-              <p style="font-size:0.9rem;">共完成觀看：<strong>${arr.length} 場</strong> ｜ 去過地區：<strong>${escapeHtml(locs)}</strong> ｜ 總花費：<strong>${formatMoney(sp, hideConcertSpend)}</strong></p>
-            </div>`;
-          }).join('')
-        : `<div class="empty-state glass">完成咗場次就會自動產生年度回顧 🎉</div>`;
     }
 
     // ===== RENDER MD =====
@@ -1113,26 +1116,54 @@
         <div class="record-card glass"><h3 style="color:var(--sapphire-dark);margin-bottom:8px;">💙 成員 / 小分隊排行</h3>${rankHtml(mCounts, true)}</div>
         <div class="record-card glass"><h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🏷️ 周邊分類排行</h3>${rankHtml(catCounts, false)}</div>
       </div>`;
+    }
 
-      const byYr = {};
-      state.orders.forEach(o => { const y = (o.date || '未知').slice(0, 4); (byYr[y] ||= []).push(o); });
-      document.getElementById('mPanel-review').innerHTML = Object.keys(byYr).length
-        ? Object.entries(byYr).sort((a, b) => b[0].localeCompare(a[0])).map(([y, arr]) => {
-            let rec = 0, pen = 0, sp = 0;
-            arr.forEach(o => {
-              sp += Number(o.shipping || 0);
-              (o.items || []).forEach(it => {
-                const q = Number(it.qty || 1);
-                sp += Number(it.price || 0) * q;
-                if (it.status === '已收到') rec += q; else pen += q;
+    // ===== YEAR REVIEW MODAL =====
+    function openYearReviewModal() {
+      openModal('yearReviewModal');
+      renderYearReview(mainTab === 'md' ? 'md' : 'concerts');
+    }
+
+    function renderYearReview(type) {
+      document.getElementById('yrTabConcerts').classList.toggle('active', type === 'concerts');
+      document.getElementById('yrTabMd').classList.toggle('active', type === 'md');
+      const body = document.getElementById('yearReviewBody');
+
+      if (type === 'concerts') {
+        const doneList = state.concerts.filter(c => !isUpcoming(c.date));
+        const byYr = {};
+        doneList.forEach(c => { const y = (c.date || '未知').slice(0, 4); (byYr[y] ||= []).push(c); });
+        body.innerHTML = Object.keys(byYr).length
+          ? Object.entries(byYr).sort((a, b) => b[0].localeCompare(a[0])).map(([y, arr]) => {
+              const sp = arr.reduce((s, c) => s + Number(c.price || 0), 0);
+              const locs = [...new Set(arr.map(c => c.region).filter(Boolean))].join('、') || '—';
+              return `<div class="record-card glass" style="margin-bottom:10px;">
+                <h3 style="color:var(--sapphire-dark);">🎉 ${y} 年演唱會回顧</h3>
+                <p style="font-size:0.9rem;">共完成觀看：<strong>${arr.length} 場</strong> ｜ 去過地區：<strong>${escapeHtml(locs)}</strong> ｜ 總花費：<strong>${formatMoney(sp, hideConcertSpend)}</strong></p>
+              </div>`;
+            }).join('')
+          : `<div class="empty-state glass">完成咗場次就會自動產生演唱會年度回顧 🎉</div>`;
+      } else {
+        const byYr = {};
+        state.orders.forEach(o => { const y = (o.date || '未知').slice(0, 4); (byYr[y] ||= []).push(o); });
+        body.innerHTML = Object.keys(byYr).length
+          ? Object.entries(byYr).sort((a, b) => b[0].localeCompare(a[0])).map(([y, arr]) => {
+              let rec = 0, pen = 0, sp = 0;
+              arr.forEach(o => {
+                sp += Number(o.shipping || 0);
+                (o.items || []).forEach(it => {
+                  const q = Number(it.qty || 1);
+                  sp += Number(it.price || 0) * q;
+                  if (it.status === '已收到') rec += q; else pen += q;
+                });
               });
-            });
-            return `<div class="record-card glass" style="margin-bottom:10px;">
-              <h3 style="color:var(--sapphire-dark);">🎉 ${y} 年 MD 年度回顧</h3>
-              <p style="font-size:0.9rem;">訂單：<strong>${arr.length} 張</strong> ｜ 已收貨：<strong>${rec} 件</strong> ｜ 待收貨：<strong>${pen} 件</strong> ｜ 總花費：<strong>${formatMoney(sp, hideMdSpend)}</strong></p>
-            </div>`;
-          }).join('')
-        : `<div class="empty-state glass">有落單紀錄就會自動產生 MD 年度回顧 🎉</div>`;
+              return `<div class="record-card glass" style="margin-bottom:10px;">
+                <h3 style="color:var(--sapphire-dark);">🎉 ${y} 年 MD 年度回顧</h3>
+                <p style="font-size:0.9rem;">訂單：<strong>${arr.length} 張</strong> ｜ 已收貨：<strong>${rec} 件</strong> ｜ 待收貨：<strong>${pen} 件</strong> ｜ 總花費：<strong>${formatMoney(sp, hideMdSpend)}</strong></p>
+              </div>`;
+            }).join('')
+          : `<div class="empty-state glass">有落單紀錄就會自動產生 MD 年度回顧 🎉</div>`;
+      }
     }
 
     // ===== CRUD CONCERTS =====
