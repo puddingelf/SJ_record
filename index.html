@@ -349,7 +349,7 @@
 
     .floating-helper {
       position: fixed; right: 14px; bottom: 12px; display: flex; align-items: flex-end; gap: 6px;
-      z-index: 40; pointer-events: none;
+      z-index: 40; cursor: pointer;
     }
     .helper-bubble {
       background: rgba(255, 255, 255, 0.92); padding: 6px 10px; border-radius: 12px;
@@ -507,9 +507,9 @@
     </section>
   </main>
 
-  <div class="floating-helper">
-    <div class="helper-bubble">今日有記低追星紀錄嗎？💙</div>
-    <img src="Kyuhyun_whole.GIF" alt="Helper" />
+  <div class="floating-helper" onclick="cycleHelperMember()" title="撳一下轉其他成員">
+    <div class="helper-bubble" id="helperBubble">今日有記低追星紀錄嗎？💙</div>
+    <img src="Kyuhyun_whole.GIF" id="helperImg" alt="Helper" />
   </div>
 
   <!-- ===== MODALS ===== -->
@@ -645,7 +645,8 @@
         <p><strong>3. MD 一鍵收貨：</strong>每個細項前面都有個剔選格，剔選即自動轉為「<strong>已收到</strong>」，取消即返去「<strong>待收貨</strong>」。</p>
         <p><strong>4. 自動分類 Upcoming：</strong>演唱會日期大於今日就會自動放入「Upcoming」並顯示倒數橫幅。</p>
         <p><strong>5. 總花費私隱保護：</strong>預設以 <code>****</code> 遮住，撳眼仔掣先顯示銀碼。</p>
-        <p><strong>6. 備份與轉機：</strong>資料只儲於你部裝置瀏覽器入面，建議定期撳「💾 匯出 / 匯入」下載 <code>.json</code> 備份。</p>
+        <p><strong>6. 右下角小助手：</strong>可於「⚙️ 設定」揀指定成員，亦可以直接撳公仔切換。</p>
+        <p><strong>7. 備份與轉機：</strong>資料只儲於你部裝置瀏覽器入面，建議定期撳「💾 匯出 / 匯入」下載 <code>.json</code> 備份。</p>
       </div>
       <div class="modal-actions">
         <button class="btn btn-primary" onclick="closeModal('helpModal')">明啦！關閉</button>
@@ -675,6 +676,20 @@
             <input type="file" id="sAppIconFile" accept="image/*" />
           </div>
           <button type="button" class="btn btn-danger" style="margin-top:6px;width:fit-content;" onclick="clearAppIcon()">還原預設 SJ Logo</button>
+        </div>
+        <div class="form-group full">
+          <label>右下角小助手成員</label>
+          <select id="sHelperMember">
+            <option value="Leeteuk">利特 (Leeteuk)</option>
+            <option value="Heechul">希澈 (Heechul)</option>
+            <option value="Yesung">藝聲 (Yesung)</option>
+            <option value="Shindong">神童 (Shindong)</option>
+            <option value="Eunhyuk">銀赫 (Eunhyuk)</option>
+            <option value="Donghae">東海 (Donghae)</option>
+            <option value="Siwon">始源 (Siwon)</option>
+            <option value="Ryeowook">厲旭 (Ryeowook)</option>
+            <option value="Kyuhyun">圭賢 (Kyuhyun)</option>
+          </select>
         </div>
         <div class="form-group">
           <label>預設貨幣</label>
@@ -792,6 +807,7 @@
           title: '我的追星紀錄',
           tabTitle: '',
           appIcon: '',
+          helperMember: 'Kyuhyun',
           currency: 'HK$',
           ytUrl: '',
           showSpendCard: true,
@@ -864,6 +880,10 @@
       if (fav) fav.href = iconHref;
       if (apple) apple.href = iconHref;
 
+      const hm = getMember(s.helperMember) || getMember('Kyuhyun');
+      const hImg = document.getElementById('helperImg');
+      if (hImg && hm) hImg.src = hm.whole;
+
       if (s.customBg) {
         document.body.style.backgroundImage = `url(${s.customBg})`;
         document.body.classList.add('has-custom-bg');
@@ -886,6 +906,16 @@
         coverEl.style.backgroundImage = '';
         coverEl.classList.remove('has-cover-bg');
       }
+    }
+
+    function cycleHelperMember() {
+      const curIdx = MEMBERS.findIndex(m => m.id === (state.settings.helperMember || 'Kyuhyun'));
+      const nextMember = MEMBERS[(curIdx + 1) % MEMBERS.length];
+      state.settings.helperMember = nextMember.id;
+      saveState();
+      applySettings();
+      const bubble = document.getElementById('helperBubble');
+      if (bubble) bubble.textContent = `今日係 ${nextMember.name} 陪你記低紀錄 💙`;
     }
 
     function enterDiary() {
@@ -1334,6 +1364,7 @@
       document.getElementById('sTabTitle').value = s.tabTitle || '';
       document.getElementById('sAppIconPreview').src = s.appIcon || 'Logo.GIF';
       document.getElementById('sAppIconFile').value = '';
+      document.getElementById('sHelperMember').value = s.helperMember || 'Kyuhyun';
       document.getElementById('sCurrency').value = s.currency || 'HK$';
       document.getElementById('sYtUrl').value = s.ytUrl || '';
       document.getElementById('sShowSpendCard').checked = Boolean(s.showSpendCard);
@@ -1352,6 +1383,7 @@
       const s = state.settings;
       s.title = document.getElementById('sTitle').value.trim() || '我的追星紀錄';
       s.tabTitle = document.getElementById('sTabTitle').value.trim();
+      s.helperMember = document.getElementById('sHelperMember').value;
       s.currency = document.getElementById('sCurrency').value;
       s.ytUrl = document.getElementById('sYtUrl').value.trim();
       s.showSpendCard = document.getElementById('sShowSpendCard').checked;
