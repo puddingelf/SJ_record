@@ -8,12 +8,11 @@
     :root {
       --sapphire: #0047ab;
       --sapphire-dark: #002e70;
-      --sapphire-light: #4a89dc;
-      --glass-bg: rgba(255, 255, 255, 0.58);
-      --glass-border: rgba(255, 255, 255, 0.78);
-      --glass-shadow: 0 8px 32px rgba(0, 46, 112, 0.14);
+      --accent: #0047ab;
+      --card-opacity: 0.35;
+      --card-blur: 10px;
       --text-main: #0f2547;
-      --text-sub: #4b6285;
+      --text-sub: #3b5578;
       --ok-bg: #d9f5e6;
       --ok-text: #137333;
       --warn-bg: #fff1d6;
@@ -32,617 +31,531 @@
       background:
         radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.9), transparent 35%),
         radial-gradient(circle at 88% 15%, rgba(132, 182, 255, 0.55), transparent 40%),
-        radial-gradient(circle at 80% 85%, rgba(0, 71, 171, 0.28), transparent 45%),
         linear-gradient(135deg, #dcebff 0%, #b7d4ff 48%, #79aef7 100%);
+      background-size: cover;
+      background-position: center;
       background-attachment: fixed;
-      padding: 18px 14px 100px;
+      padding: 16px 12px 96px;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
+    body.has-custom-bg {
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
+
+    .container { max-width: 1080px; margin: 0 auto; }
 
     .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+      background: rgba(255, 255, 255, var(--card-opacity));
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 32px rgba(0, 46, 112, 0.14);
       border-radius: var(--radius);
     }
 
-    /* Header */
-    .header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 16px 22px;
-      margin-bottom: 18px;
-    }
+    .hidden { display: none !important; }
 
-    .brand {
+    /* ===== COVER SCREEN ===== */
+    #coverScreen {
+      min-height: calc(100vh - 32px);
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      padding: 20px 8px;
+      border-radius: 24px;
     }
 
-    .brand img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
+    #coverScreen.has-cover-bg {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
-    .brand h1 {
-      font-size: 1.4rem;
-      letter-spacing: 0.5px;
-      color: var(--sapphire-dark);
+    .cover-card {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      padding: 44px 26px;
+      background: rgba(15, 35, 65, 0.36);
+      backdrop-filter: blur(calc(var(--card-blur) + 4px));
+      -webkit-backdrop-filter: blur(calc(var(--card-blur) + 4px));
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 26px;
+      color: #fff;
+      box-shadow: 0 20px 50px rgba(0, 20, 60, 0.25);
     }
 
-    .brand .sub {
-      font-size: 0.82rem;
-      color: var(--text-sub);
-    }
-
-    .countdown-banner {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
+    .cover-pill {
+      display: inline-block;
+      padding: 5px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--sapphire-dark);
-    }
-
-    .countdown-banner img {
-      width: 38px;
-      height: 38px;
-      object-fit: contain;
-    }
-
-    /* Tabs & Actions */
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      font-size: 0.76rem;
+      letter-spacing: 2px;
       margin-bottom: 18px;
     }
 
-    .tabs {
+    .cover-title-row {
       display: flex;
+      align-items: center;
+      justify-content: center;
       gap: 10px;
-      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .tab-btn {
+    .cover-title-row img { width: 42px; height: 42px; object-fit: contain; }
+    .cover-title-row h1 { font-size: 1.85rem; text-shadow: 0 2px 10px rgba(0,0,0,0.25); }
+
+    .cover-slogan {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .cover-slogan div {
+      font-size: 1.35rem;
+    }
+
+    .cover-count { font-size: 0.92rem; opacity: 0.92; margin-bottom: 24px; }
+
+    .cover-enter-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 12px 26px;
       border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.55);
+      border: none;
+      background: #fff;
       color: var(--sapphire-dark);
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.2s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s;
     }
 
-    .tab-btn img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
+    .cover-enter-btn:hover { transform: translateY(-2px); }
+
+    /* ===== MAIN APP HEADER & TOOLBAR ===== */
+    .header-card {
+      padding: 18px 20px;
+      margin-bottom: 12px;
     }
 
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--sapphire) 0%, #246ce0 100%);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.5);
-      box-shadow: 0 6px 18px rgba(0, 71, 171, 0.3);
-    }
-
-    .actions {
+    .brand-row {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .brand-row img { width: 34px; height: 34px; object-fit: contain; }
+    .brand-row h1 { font-size: 1.38rem; color: var(--sapphire-dark); }
+    .brand-note { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 14px; }
+
+    .toolbar {
+      display: flex;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 14px;
+      padding: 8px 14px;
       border-radius: 12px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.78);
       color: var(--sapphire-dark);
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: 0.18s ease;
     }
 
     .btn:hover { background: #fff; transform: translateY(-1px); }
-
-    .btn-primary {
-      background: var(--sapphire);
-      color: #fff;
-      border-color: transparent;
-    }
-
+    .btn-primary { background: var(--sapphire); color: #fff; border-color: transparent; }
     .btn-primary:hover { background: var(--sapphire-dark); }
+    .btn-danger { color: #b42318; background: rgba(255, 235, 235, 0.9); }
 
-    .btn-danger {
-      color: #b42318;
-      background: rgba(255, 235, 235, 0.8);
-    }
-
-    /* Stats Cards */
-    .stats-grid {
+    /* ===== STATS & COUNTDOWN ===== */
+    .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .stat-card {
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .stat-card { padding: 14px 18px; }
 
     .stat-label {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--text-sub);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 4px;
     }
 
-    .stat-value {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--sapphire-dark);
-    }
+    .stat-value { font-size: 1.55rem; font-weight: 800; color: var(--sapphire-dark); }
 
     .eye-btn {
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 2px 6px;
-      border-radius: 8px;
+      border: none; background: transparent; cursor: pointer; font-size: 1rem; padding: 2px 5px;
     }
 
-    .eye-btn:hover { background: rgba(0, 71, 171, 0.1); }
+    .countdown-card {
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-    /* Filters */
-    .filter-bar {
+    .countdown-left { display: flex; align-items: center; gap: 10px; }
+    .countdown-left img { width: 42px; height: 42px; object-fit: contain; }
+    .countdown-title { font-weight: 800; font-size: 0.98rem; color: var(--sapphire-dark); }
+    .countdown-date { font-size: 0.8rem; color: var(--text-sub); }
+    .countdown-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sapphire);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    /* ===== NAV TABS ===== */
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--sapphire-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tab-btn img { width: 20px; height: 20px; object-fit: contain; }
+    .tab-btn.active {
+      background: var(--sapphire);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 5px 14px rgba(0, 71, 171, 0.28);
+    }
+
+    /* ===== FILTERS ===== */
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    select.filter-select {
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
     }
 
     .member-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
+      gap: 5px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid rgba(0, 71, 171, 0.16);
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.72);
       color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.18s;
+    }
+    .member-chip img { width: 20px; height: 20px; object-fit: contain; }
+    .member-chip.active { background: var(--sapphire); color: #fff; border-color: var(--sapphire); }
+
+    /* ===== POSTER WALL ===== */
+    .year-heading {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--sapphire-dark);
+      margin: 10px 0;
     }
 
-    .member-chip img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-    }
-
-    .member-chip.active {
-      background: var(--sapphire);
-      color: #fff;
-      border-color: var(--sapphire);
-    }
-
-    select.filter-select {
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 71, 171, 0.2);
-      background: rgba(255, 255, 255, 0.8);
-      color: var(--text-main);
-      font-size: 0.84rem;
-      margin-left: auto;
-    }
-
-    /* Concert Cards */
-    .cards-list {
+    .poster-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .concert-card {
-      padding: 18px;
-      position: relative;
+    .poster-card {
+      border-radius: 16px;
       overflow: hidden;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 18px rgba(0, 46, 112, 0.14);
+      transition: transform 0.18s;
     }
+    .poster-card:hover { transform: translateY(-3px); }
 
-    .concert-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .concert-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--sapphire-dark);
-    }
-
-    .concert-meta {
-      font-size: 0.84rem;
-      color: var(--text-sub);
-      line-height: 1.6;
-    }
-
-    .concert-visual {
+    .poster-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(135deg, #c9e0ff, #8ab9ff);
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      margin-top: 4px;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
     }
+    .poster-thumb img.cover-photo { width: 100%; height: 100%; object-fit: cover; }
+    .poster-thumb img.fallback-team { width: 92%; object-fit: contain; }
+    .poster-thumb img.fallback-whole { width: 65%; object-fit: contain; }
+    .poster-info { padding: 8px 10px; font-size: 0.78rem; }
+    .poster-info strong { display: block; color: var(--sapphire-dark); margin-bottom: 2px; line-height: 1.3; }
+    .poster-info span { color: var(--text-sub); }
 
-    .concert-visual img.team-img {
-      width: 170px;
-      max-height: 92px;
-      object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(0, 46, 112, 0.16));
-    }
-
-    .concert-visual img.whole-img {
-      width: 68px;
-      height: 68px;
-      object-fit: contain;
-    }
-
-    .concert-visual img.head-img {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-    }
-
+    /* ===== LIST / DETAIL / STATS CARDS ===== */
+    .cards-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .record-card { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .record-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .record-title { font-size: 1.02rem; font-weight: 800; color: var(--sapphire-dark); }
+    .record-meta { font-size: 0.82rem; color: var(--text-sub); line-height: 1.55; }
+    .record-visual { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .record-visual img.team-img { width: 150px; max-height: 82px; object-fit: contain; }
+    .record-visual img.whole-img { width: 62px; height: 62px; object-fit: contain; }
+    .record-visual img.head-img { width: 30px; height: 30px; object-fit: contain; }
     .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px dashed rgba(0, 71, 171, 0.15);
-      padding-top: 10px;
-      margin-top: auto;
-      font-size: 0.84rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px dashed rgba(0, 71, 171, 0.16); padding-top: 8px; margin-top: auto;
     }
 
-    /* MD Order Cards */
-    .orders-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .rank-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.55); margin-bottom: 6px;
+      font-size: 0.88rem;
     }
+    .rank-left { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+    .rank-left img { width: 26px; height: 26px; object-fit: contain; }
 
-    .order-card {
-      padding: 18px;
-    }
-
+    /* ===== MD ORDERS ===== */
+    .orders-list { display: flex; flex-direction: column; gap: 12px; }
+    .order-card { padding: 16px; }
     .order-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(0, 71, 171, 0.12);
-      margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(0, 71, 171, 0.14); margin-bottom: 10px;
     }
-
-    .order-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--sapphire-dark);
-    }
-
-    .order-meta {
-      font-size: 0.82rem;
-      color: var(--text-sub);
-      margin-top: 3px;
-    }
-
     .order-item-row {
-      display: grid;
-      grid-template-columns: 1.8fr 1fr 0.7fr 0.7fr 0.8fr;
-      gap: 8px;
-      align-items: center;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.45);
-      margin-bottom: 6px;
-      font-size: 0.86rem;
+      display: grid; grid-template-columns: 1.7fr 1fr 0.6fr 0.7fr 0.8fr;
+      gap: 6px; align-items: center; padding: 7px 10px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.52); margin-bottom: 6px; font-size: 0.84rem;
     }
-
-    .item-name-cell {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-    }
-
-    .item-icons {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .item-icons img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-    }
+    .item-name-cell { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .item-icons { display: inline-flex; gap: 2px; flex-shrink: 0; }
+    .item-icons img { width: 22px; height: 22px; object-fit: contain; }
 
     .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-align: center;
-      white-space: nowrap;
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; text-align: center; white-space: nowrap;
     }
-
     .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
     .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
     .badge-wait { background: var(--wait-bg); color: var(--wait-text); }
 
-    /* Modal */
+    /* ===== MODALS ===== */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 25, 58, 0.45);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(8, 25, 58, 0.45); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 200;
     }
-
     .modal-backdrop.open { display: flex; }
-
     .modal {
-      width: 100%;
-      max-width: 680px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-      background: rgba(244, 249, 255, 0.94);
-      border: 1px solid #fff;
-      border-radius: 22px;
-      box-shadow: 0 20px 60px rgba(0, 30, 80, 0.25);
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+      padding: 20px; background: rgba(246, 250, 255, 0.96);
+      border: 1px solid #fff; border-radius: 22px; box-shadow: 0 20px 60px rgba(0, 30, 80, 0.28);
     }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h2 { font-size: 1.18rem; color: var(--sapphire-dark); }
+    .close-x { border: none; background: transparent; font-size: 1.4rem; cursor: pointer; color: var(--text-sub); }
 
-    .modal h2 {
-      font-size: 1.2rem;
-      color: var(--sapphire-dark);
-      margin-bottom: 14px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group.full { grid-column: 1 / -1; }
-
-    label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-sub);
-    }
-
+    label { font-size: 0.78rem; font-weight: 700; color: var(--text-sub); }
     input, select, textarea {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 71, 171, 0.22);
-      background: #fff;
-      font-size: 0.9rem;
-      color: var(--text-main);
+      padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(0, 71, 171, 0.22);
+      background: #fff; font-size: 0.88rem; color: var(--text-main);
     }
-
-    .line-items-editor {
-      border-top: 1px solid rgba(0, 71, 171, 0.14);
-      padding-top: 12px;
-      margin-top: 10px;
-    }
-
     .editor-item-row {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 0.9fr 0.7fr 0.6fr 0.9fr auto;
-      gap: 6px;
-      margin-bottom: 8px;
-      align-items: center;
+      display: grid; grid-template-columns: 1.3fr 1fr 0.9fr 0.7fr 0.55fr 0.9fr auto;
+      gap: 5px; margin-bottom: 8px; align-items: center;
     }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-    }
+    .help-section { margin-bottom: 14px; font-size: 0.88rem; line-height: 1.65; }
+    .help-section h3 { font-size: 0.96rem; color: var(--sapphire-dark); margin-bottom: 6px; }
+    .help-section ul { padding-left: 18px; }
 
-    /* Floating Helper */
+    .empty-state { text-align: center; padding: 34px 16px; color: var(--text-sub); }
+
+    /* Floating Mascot */
     .floating-helper {
-      position: fixed;
-      right: 18px;
-      bottom: 14px;
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      z-index: 50;
-      pointer-events: none;
+      position: fixed; right: 14px; bottom: 12px; display: flex; align-items: flex-end; gap: 6px;
+      z-index: 40; pointer-events: none;
     }
-
     .helper-bubble {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid #fff;
-      padding: 8px 12px;
-      border-radius: 14px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--sapphire-dark);
-      box-shadow: 0 6px 18px rgba(0, 46, 112, 0.15);
+      background: rgba(255, 255, 255, 0.9); padding: 6px 10px; border-radius: 12px;
+      font-size: 0.74rem; font-weight: 700; color: var(--sapphire-dark);
+      box-shadow: 0 4px 14px rgba(0, 46, 112, 0.14);
     }
-
-    .floating-helper img {
-      width: 68px;
-      height: 68px;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 12px rgba(0, 46, 112, 0.22));
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      color: var(--text-sub);
-    }
-
-    .hidden { display: none !important; }
+    .floating-helper img { width: 58px; height: 58px; object-fit: contain; }
 
     @media (max-width: 720px) {
       .form-grid { grid-template-columns: 1fr; }
-      .order-item-row { grid-template-columns: 1fr 1fr; gap: 6px; }
+      .order-item-row { grid-template-columns: 1fr 1fr; }
       .editor-item-row { grid-template-columns: 1fr 1fr; }
-      .floating-helper img { width: 54px; height: 54px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header class="header glass">
-      <div class="brand">
+
+  <!-- ===== COVER PAGE ===== -->
+  <section id="coverScreen">
+    <div class="cover-card">
+      <div class="cover-pill">CONCERT DIARY</div>
+      <div class="cover-title-row">
         <img src="Logo.GIF" alt="SJ Logo" />
-        <div>
-          <h1>SUPER JUNIOR 追星紀錄</h1>
-          <div class="sub">E.L.F. 專屬 · 演唱會 &amp; 周邊 MD 收藏</div>
-        </div>
+        <h1 id="coverTitle">我的追星紀錄</h1>
       </div>
-      <div class="countdown-banner" id="countdownBanner">
-        <img src="Kyuhyun_jump.GIF" id="countdownImg" alt="Countdown" />
-        <span id="countdownText">暫未有即將舉行嘅場次</span>
+      <div class="cover-slogan" id="coverSubtitle">
+        <div>우린 슈퍼주니 어! 예요💙</div>
+        <div>우리는 엘~프예요! 💙</div>
+      </div>
+      <div class="cover-count" id="coverCount">已完成 0 場回憶</div>
+      <button class="cover-enter-btn" onclick="enterDiary()">📖 翻開紀錄簿</button>
+    </div>
+  </section>
+
+  <!-- ===== MAIN APP ===== -->
+  <main id="mainApp" class="container hidden">
+    <!-- Top Header & Toolbar -->
+    <header class="header-card glass">
+      <div class="brand-row">
+        <img src="Logo.GIF" alt="SJ Logo" />
+        <h1 id="appTitle">我的追星紀錄</h1>
+      </div>
+      <div class="brand-note">所有資料自動儲存於你的裝置，私密且免登入</div>
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="openPrimaryModal()">＋ 新增紀錄</button>
+        <button class="btn" onclick="showCover()">📕 封面</button>
+        <button class="btn" onclick="openYearReview()">🎉 年度回顧</button>
+        <button class="btn" onclick="openModal('helpModal')">❓ 使用說明</button>
+        <button class="btn" onclick="openModal('backupModal')">💾 匯出 / 匯入</button>
+        <button class="btn" onclick="openSettingsModal()">⚙️ 設定</button>
       </div>
     </header>
 
-    <!-- Tabs & Global Actions -->
-    <div class="top-bar">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="concerts" onclick="switchTab('concerts')">
-          <img src="Sjbomb_1.GIF" alt="Concert" /> 演唱會紀錄
-        </button>
-        <button class="tab-btn" data-tab="md" onclick="switchTab('md')">
-          <img src="Sjbomb_2.GIF" alt="MD" /> 周邊 / MD 紀錄
-        </button>
+    <!-- Stats Summary -->
+    <div class="stats-row">
+      <div class="stat-card glass">
+        <div class="stat-label">總觀看場數（已完成）</div>
+        <div class="stat-value" id="statWatched">0 場</div>
       </div>
-      <div class="actions">
-        <button class="btn" onclick="exportData()">⬇ 匯出備份</button>
-        <label class="btn" style="cursor:pointer;">
-          ⬆ 匯入備份
-          <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
-        </label>
-        <button class="btn btn-primary" id="addPrimaryBtn" onclick="openPrimaryModal()">＋ 新增演唱會</button>
+      <div class="stat-card glass" id="totalSpendCard">
+        <div class="stat-label">
+          演唱會總花費
+          <button class="eye-btn" onclick="toggleSpendPrivacy('concert')" title="顯示/隱藏金額">👁</button>
+        </div>
+        <div class="stat-value" id="statConcertSpend">$****</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-label">
+          MD 周邊總花費（連運費）
+          <button class="eye-btn" onclick="toggleSpendPrivacy('md')" title="顯示/隱藏金額">👁</button>
+        </div>
+        <div class="stat-value" id="statMdSpend">$****</div>
       </div>
     </div>
 
-    <!-- CONCERTS TAB -->
-    <section id="tab-concerts">
-      <div class="stats-grid">
-        <div class="stat-card glass">
-          <div class="stat-label">已觀看場次</div>
-          <div class="stat-value" id="statWatched">0 場</div>
-        </div>
-        <div class="stat-card glass">
-          <div class="stat-label">待觀看場次</div>
-          <div class="stat-value" id="statUpcoming">0 場</div>
-        </div>
-        <div class="stat-card glass">
-          <div class="stat-label">
-            演唱會票價總計
-            <button class="eye-btn" onclick="togglePrivacy('concert')" title="顯示/隱藏金額">👁</button>
-          </div>
-          <div class="stat-value" id="statConcertSpend">$****</div>
+    <!-- Countdown Banner -->
+    <div class="countdown-card glass" id="countdownBanner">
+      <div class="countdown-left">
+        <img src="Kyuhyun_jump.GIF" id="countdownImg" alt="Countdown" />
+        <div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--text-sub);">⏳ 距離下一場</div>
+          <div class="countdown-title" id="countdownTitle">—</div>
+          <div class="countdown-date" id="countdownDate">—</div>
         </div>
       </div>
+      <div class="countdown-pill" id="countdownDays">仲有 0 日</div>
+    </div>
 
-      <div class="filter-bar glass">
-        <span style="font-size:0.82rem;font-weight:700;color:var(--text-sub);">篩選演出單位：</span>
-        <div id="concertUnitFilters" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-      </div>
+    <!-- Navigation Tabs -->
+    <nav class="tabs-scroll">
+      <button class="tab-btn active" data-tab="posters" onclick="switchTab('posters')">🖼️ 海報牆</button>
+      <button class="tab-btn" data-tab="upcoming" onclick="switchTab('upcoming')">
+        <img src="Sjbomb_1.GIF" alt="Upcoming" /> 即將到來的行程 (<span id="upcomingCount">0</span>)
+      </button>
+      <button class="tab-btn" data-tab="details" onclick="switchTab('details')">📝 紀錄明細</button>
+      <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">📊 統計排行</button>
+      <button class="tab-btn" data-tab="md" onclick="switchTab('md')">
+        <img src="Sjbomb_2.GIF" alt="MD" /> 周邊 / MD 紀錄
+      </button>
+    </nav>
 
-      <div class="cards-list" id="concertsList"></div>
-    </section>
+    <!-- Concert Filters -->
+    <div class="filter-row" id="concertFilters">
+      <select class="filter-select" id="filterYear" onchange="renderAll()"><option value="ALL">全部年份</option></select>
+      <select class="filter-select" id="filterRegion" onchange="renderAll()"><option value="ALL">全部國家/地區</option></select>
+      <select class="filter-select" id="filterSort" onchange="renderAll()">
+        <option value="asc">由遠到近 (舊→新)</option>
+        <option value="desc">由近到遠 (新→舊)</option>
+      </select>
+    </div>
 
-    <!-- MD TAB -->
+    <!-- Tab Panels -->
+    <section id="tab-posters"></section>
+    <section id="tab-upcoming" class="hidden"></section>
+    <section id="tab-details" class="hidden"></section>
+    <section id="tab-stats" class="hidden"></section>
     <section id="tab-md" class="hidden">
-      <div class="stats-grid">
-        <div class="stat-card glass">
-          <div class="stat-label">已入手周邊</div>
-          <div class="stat-value" id="statMdOwned">0 件</div>
-        </div>
-        <div class="stat-card glass">
-          <div class="stat-label">待收貨周邊</div>
-          <div class="stat-value" id="statMdPending">0 件</div>
-        </div>
-        <div class="stat-card glass">
-          <div class="stat-label">
-            MD 總花費（連運費）
-            <button class="eye-btn" onclick="togglePrivacy('md')" title="顯示/隱藏金額">👁</button>
-          </div>
-          <div class="stat-value" id="statMdSpend">$****</div>
-        </div>
-      </div>
-
-      <div class="filter-bar glass">
-        <div id="mdMemberFilters" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-        <select class="filter-select" id="mdCatFilter" onchange="renderMd()">
+      <div class="filter-row glass" style="padding:10px 12px;">
+        <div id="mdMemberChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <select class="filter-select" id="mdCatFilter" onchange="renderMd()" style="margin-left:auto;">
           <option value="ALL">全部分類</option>
           <option value="手燈">手燈</option>
           <option value="公仔/娃">公仔/娃</option>
@@ -652,105 +565,110 @@
           <option value="其他">其他</option>
         </select>
       </div>
-
       <div class="orders-list" id="ordersList"></div>
     </section>
+  </main>
+
+  <!-- Floating Mascot -->
+  <div class="floating-helper" id="floatingHelper">
+    <div class="helper-bubble">今日有記低追星紀錄嗎？💙</div>
+    <img src="Kyuhyun_whole.GIF" alt="Helper" />
   </div>
 
-  <!-- Floating Mascot Helper -->
-  <div class="floating-helper">
-    <div class="helper-bubble" id="helperText">今日有記低追星紀錄嗎？💙</div>
-    <img src="Kyuhyun_whole.GIF" id="helperImg" alt="Helper" />
-  </div>
-
-  <!-- CONCERT MODAL -->
+  <!-- ===== MODALS ===== -->
+  <!-- 1. Concert Record Modal -->
   <div class="modal-backdrop" id="concertModal">
     <div class="modal">
-      <h2 id="concertModalTitle">新增演唱會 / 活動</h2>
+      <div class="modal-head">
+        <h2 id="concertModalTitle">新增演唱會紀錄</h2>
+        <button class="close-x" onclick="closeModal('concertModal')">×</button>
+      </div>
       <form id="concertForm" onsubmit="saveConcert(event)">
-        <input type="hidden" id="concertId" />
+        <input type="hidden" id="cId" />
         <div class="form-grid">
           <div class="form-group full">
             <label>活動 / 演唱會名稱 *</label>
-            <input type="text" id="cTitle" required placeholder="例如：SUPER SHOW 10 - 首爾場" />
+            <input type="text" id="cTitle" required placeholder="例如：KYUHYUN ASIA TOUR 'CONTINUE'" />
           </div>
           <div class="form-group">
             <label>演出單位 / 成員</label>
             <select id="cUnit"></select>
           </div>
           <div class="form-group">
-            <label>日期 *</label>
+            <label>日期 *（大於今日自動列入「即將到來的行程」）</label>
             <input type="date" id="cDate" required />
           </div>
           <div class="form-group">
-            <label>地點 / 場館</label>
+            <label>國家 / 地區</label>
+            <input type="text" id="cRegion" placeholder="例如：香港 / 首爾 / 台北" />
+          </div>
+          <div class="form-group">
+            <label>場館</label>
             <input type="text" id="cVenue" placeholder="例如：KSPO DOME / 亞博" />
           </div>
           <div class="form-group">
             <label>座位</label>
-            <input type="text" id="cSeat" placeholder="例如：VIP B區 10X號" />
+            <input type="text" id="cSeat" placeholder="例如：BLOCK A 5排" />
           </div>
           <div class="form-group">
-            <label>票價 (HKD)</label>
+            <label>票價 (<span class="curLabel">HK$</span>)</label>
             <input type="number" id="cPrice" min="0" step="0.01" value="0" />
           </div>
-          <div class="form-group">
-            <label>狀態</label>
-            <select id="cStatus">
-              <option value="待觀看">待觀看</option>
-              <option value="已觀看">已觀看</option>
-            </select>
+          <div class="form-group full">
+            <label>海報 / 票根圖片（選填，留空則自動顯示 SJ 全隊相或成員公仔）</label>
+            <input type="file" id="cPosterFile" accept="image/*" />
           </div>
           <div class="form-group full">
             <label>感想 / 備註</label>
-            <textarea id="cNotes" rows="2" placeholder="記低嗰日嘅難忘片段 💙"></textarea>
+            <textarea id="cNotes" rows="2"></textarea>
           </div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn" onclick="closeModal('concertModal')">取消</button>
-          <button type="submit" class="btn btn-primary">儲存</button>
+          <button type="submit" class="btn btn-primary">儲存紀錄</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MD ORDER MODAL -->
+  <!-- 2. MD Order Modal -->
   <div class="modal-backdrop" id="orderModal">
     <div class="modal">
-      <h2 id="orderModalTitle">新增 MD 訂單</h2>
+      <div class="modal-head">
+        <h2 id="orderModalTitle">新增 MD 訂單</h2>
+        <button class="close-x" onclick="closeModal('orderModal')">×</button>
+      </div>
       <form id="orderForm" onsubmit="saveOrder(event)">
-        <input type="hidden" id="orderId" />
+        <input type="hidden" id="oId" />
         <div class="form-grid">
           <div class="form-group full">
-            <label>訂單名稱 / 活動 *</label>
-            <input type="text" id="oTitle" required placeholder="例如：Weverse 20週年周邊單" />
+            <label>訂單名稱 *</label>
+            <input type="text" id="oTitle" required placeholder="例如：Weverse 20 週年周邊單" />
           </div>
           <div class="form-group">
             <label>購買日期 *</label>
             <input type="date" id="oDate" required />
           </div>
           <div class="form-group">
-            <label>購買渠道</label>
+            <label>渠道</label>
             <input type="text" id="oChannel" placeholder="Weverse Shop / 場販 / 代購" />
           </div>
           <div class="form-group">
-            <label>成張單總運費 (HKD)</label>
+            <label>運費 (<span class="curLabel">HK$</span>)</label>
             <input type="number" id="oShipping" min="0" step="0.01" value="0" />
           </div>
           <div class="form-group">
-            <label>備註 / 單號</label>
+            <label>備註</label>
             <input type="text" id="oNotes" placeholder="選填" />
           </div>
         </div>
-
-        <div class="line-items-editor">
+        <div style="border-top:1px solid rgba(0,71,171,0.15);padding-top:10px;margin-top:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:0.9rem;color:var(--sapphire-dark);">訂單細項（可加多個唔同成員 / 分類）</strong>
+            <strong style="font-size:0.88rem;color:var(--sapphire-dark);">訂單細項</strong>
             <button type="button" class="btn" onclick="addEditorItemRow()">＋ 新增 Item</button>
           </div>
           <div id="editorItemsContainer"></div>
         </div>
-
         <div class="modal-actions">
           <button type="button" class="btn" onclick="closeModal('orderModal')">取消</button>
           <button type="submit" class="btn btn-primary">儲存訂單</button>
@@ -759,8 +677,141 @@
     </div>
   </div>
 
+  <!-- 3. Help Modal -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>❓ 使用說明 &amp; 設定指南</h2>
+        <button class="close-x" onclick="closeModal('helpModal')">×</button>
+      </div>
+      <div class="help-section">
+        <h3>⏳ 即將到來的行程 &amp; 統計範圍</h3>
+        <ul>
+          <li>日期大於今日嘅演唱會會自動列入「即將到來的行程」分頁並顯示倒數日數。</li>
+          <li>當有待開騷場次時，主畫面統計卡下面會自動顯示倒數橫幅（冇待開騷場次時會自動隱藏）；亦可喺「⚙️ 設定」開關呢個功能。</li>
+          <li>頂部嘅 總觀看場數、總花費 只計算已完成（日期 ≤ 今日）嘅場次。</li>
+        </ul>
+      </div>
+      <div class="help-section">
+        <h3>🙈 總花費私隱保護（銀行 App 模式）</h3>
+        <p>每次打開網頁，總花費會自動以 <strong>****</strong> 遮住，撳右邊 👁 眼仔掣 先會顯示實際銀碼；亦可以喺「⚙️ 設定」取消顯示成格總花費。</p>
+      </div>
+      <div class="help-section">
+        <h3>💾 備份與轉機</h3>
+        <p>所有紀錄、相片同設定都只儲於你部裝置嘅瀏覽器入面。建議定期撳「💾 匯出 / 匯入」下載 <code>.json</code> 備份檔。</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModal('helpModal')">明啦！關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>⚙️ 設定</h2>
+        <button class="close-x" onclick="closeModal('settingsModal')">×</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>書名 / 網頁標題</label>
+          <input type="text" id="sTitle" />
+        </div>
+        <div class="form-group full">
+          <label>App / 瀏覽器分頁名稱（留空則跟隨書名）</label>
+          <input type="text" id="sTabTitle" placeholder="留空則跟隨書名" />
+        </div>
+        <div class="form-group">
+          <label>預設貨幣</label>
+          <select id="sCurrency">
+            <option value="HK$">HK$ (港幣)</option>
+            <option value="NT$">NT$ (台幣)</option>
+            <option value="KRW">₩ (韓元)</option>
+            <option value="JPY">¥ (日圓)</option>
+            <option value="USD">US$ (美元)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>YouTube 背景歌連結（選填）</label>
+          <input type="url" id="sYtUrl" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div class="form-group full">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sShowSpendCard" /> 喺主畫面保持顯示「總花費」卡片
+          </label>
+        </div>
+        <div class="form-group full">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="sShowCountdown" /> 有即將到來的行程時顯示倒數橫幅
+          </label>
+        </div>
+        <div class="form-group full">
+          <label>卡片透明度（越低背景越出）：<span id="sOpacityVal">35</span>%</label>
+          <input type="range" id="sOpacity" min="10" max="95" value="35" oninput="document.getElementById('sOpacityVal').textContent=this.value" />
+        </div>
+        <div class="form-group full">
+          <label>磨砂模糊度（0 = 無磨砂）：<span id="sBlurVal">10</span>px</label>
+          <input type="range" id="sBlur" min="0" max="24" value="10" oninput="document.getElementById('sBlurVal').textContent=this.value" />
+        </div>
+        <div class="form-group full">
+          <label>上傳自訂主畫面背景圖片（自動儲於本機）</label>
+          <input type="file" id="sBgFile" accept="image/*" />
+          <button type="button" class="btn btn-danger" style="margin-top:6px;width:fit-content;" onclick="clearCustomBg()">清除自訂主畫面背景</button>
+        </div>
+        <div class="form-group full">
+          <label>封面專屬背景</label>
+          <select id="sCoverBgMode">
+            <option value="same">跟隨主畫面背景</option>
+            <option value="gradient">預設寶藍漸層</option>
+            <option value="team">Team.PNG（9 人白西裝全隊相）</option>
+            <option value="custom">自訂上傳封面圖</option>
+          </select>
+          <input type="file" id="sCoverBgFile" accept="image/*" style="margin-top:6px;" />
+          <button type="button" class="btn btn-danger" style="margin-top:6px;width:fit-content;" onclick="clearCoverBg()">清除自訂封面圖</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal('settingsModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveSettings()">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Backup Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>💾 匯出 / 匯入備份</h2>
+        <button class="close-x" onclick="closeModal('backupModal')">×</button>
+      </div>
+      <p style="font-size:0.88rem;line-height:1.6;margin-bottom:14px;">建議定期匯出 <code>.json</code> 備份檔，轉機或清除瀏覽器快取後都可以一鍵還原所有紀錄同設定。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="exportData()">⬇ 下載 .json 備份檔</button>
+        <label class="btn" style="cursor:pointer;">
+          ⬆ 匯入 .json 備份檔
+          <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Year Review Modal -->
+  <div class="modal-backdrop" id="yearReviewModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🎉 年度回顧</h2>
+        <button class="close-x" onclick="closeModal('yearReviewModal')">×</button>
+      </div>
+      <div id="yearReviewContent" style="font-size:0.9rem;line-height:1.7;"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModal('yearReviewModal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // ========= 1. 成員與小分隊規則（嚴格配合大寫副檔名 .GIF / .PNG） =========
+    // ========= 成員與小分隊規則（嚴格配合大寫副檔名 .GIF / .PNG） =========
     const MEMBERS = [
       { id: 'Leeteuk', name: '利特', head: 'Leeteuk_head.GIF', whole: 'Leeteuk_whole.GIF', jump: 'Leeteuk_jump.GIF' },
       { id: 'Heechul', name: '希澈', head: 'Heechul_head.GIF', whole: 'Heechul_whole.GIF', jump: 'Heechul_jump.GIF' },
@@ -774,7 +825,7 @@
     ];
 
     const SUBUNITS = {
-      'SJ': { label: 'SJ 團體', members: MEMBERS.map(m => m.id), isTeam: true },
+      'SJ': { label: 'SJ 團體', members: MEMBERS.map(m => m.id) },
       'SJ-83z': { label: 'SJ-83z', members: ['Leeteuk', 'Heechul'] },
       'SJ-D&E': { label: 'SJ-D&E', members: ['Eunhyuk', 'Donghae'] },
       'SJ-K.R.Y.': { label: 'SJ-K.R.Y.', members: ['Yesung', 'Ryeowook', 'Kyuhyun'] },
@@ -788,10 +839,8 @@
 
     const CATEGORIES = ['手燈', '公仔/娃', '小卡/紙類', '服飾/袋', '專輯', '其他'];
 
-    // ========= 2. 本機資料與預設範例 =========
-    const STORAGE_KEY = 'sj_fandom_tracker_v1';
-    let currentTab = 'concerts';
-    let concertUnitFilter = 'ALL';
+    const STORAGE_KEY = 'sj_concert_diary_v3';
+    let currentTab = 'posters';
     let mdMemberFilter = 'ALL';
     let hideConcertSpend = true;
     let hideMdSpend = true;
@@ -800,28 +849,43 @@
 
     function defaultState() {
       return {
+        settings: {
+          title: '我的追星紀錄',
+          tabTitle: '',
+          currency: 'HK$',
+          ytUrl: '',
+          showSpendCard: true,
+          showCountdown: true,
+          opacity: 35,
+          blur: 10,
+          customBg: '',
+          coverBgMode: 'same',
+          customCoverBg: ''
+        },
         concerts: [
           {
             id: 'c1',
-            title: 'SUPER SHOW 10 - 首爾場',
-            unit: 'SJ',
-            date: '2027-01-12',
-            venue: 'KSPO DOME',
-            seat: 'VIP 搖滾區 B區',
+            title: "Kyuhyun - KYUHYUN ASIA TOUR 'CONTINUE' IN HONG KONG",
+            unit: 'Kyuhyun',
+            date: '2027-02-13',
+            region: '香港',
+            venue: '香港亞洲國際博覽館',
+            seat: 'VIP A區',
             price: 1680,
-            status: '待觀看',
-            notes: '準備好寶藍手燈 💙'
+            poster: '',
+            notes: '期待見面 💙'
           },
           {
             id: 'c2',
-            title: '圭賢 Solo 演唱會 [Restart] - 香港場',
-            unit: 'Kyuhyun',
-            date: '2025-01-17',
-            venue: '香港亞洲國際博覽館',
-            seat: 'BLOCK A 5排',
-            price: 1399,
-            status: '已觀看',
-            notes: '全場藍海超靚，現場聽真係好感動！'
+            title: 'SUPER SHOW 10 - 首爾場',
+            unit: 'SJ',
+            date: '2026-08-22',
+            region: '首爾',
+            venue: 'KSPO DOME',
+            seat: 'Floor B',
+            price: 1580,
+            poster: '',
+            notes: '20 週年藍海超震撼！'
           }
         ],
         orders: [
@@ -835,7 +899,7 @@
             items: [
               { name: '20週年公仔', unit: 'Kyuhyun', category: '公仔/娃', price: 240, qty: 1, status: '預購中' },
               { name: '自拍小卡組', unit: 'SJ-D&E', category: '小卡/紙類', price: 90, qty: 1, status: '已收到' },
-              { name: 'Super Bong 手燈', unit: 'SJ', category: '手燈', price: 320, qty: 1, status: '已收到' },
+              { name: 'Super Bong 手燈', unit: 'SJ', category: '手燈', price: 320, qty: 1, status: '已收到' }
             ]
           }
         ]
@@ -846,10 +910,11 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
+        const p = JSON.parse(raw);
         return {
-          concerts: Array.isArray(parsed.concerts) ? parsed.concerts : [],
-          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          settings: { ...defaultState().settings, ...(p.settings || {}) },
+          concerts: Array.isArray(p.concerts) ? p.concerts : [],
+          orders: Array.isArray(p.orders) ? p.orders : [],
         };
       } catch {
         return defaultState();
@@ -857,24 +922,29 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        alert('瀏覽器儲存空間不足（可能圖片太大），請嘗試壓縮圖片或匯出備份。');
+      }
     }
 
-    // ========= 3. 工具函式 =========
-    function getMember(id) {
-      return MEMBERS.find(m => m.id === id);
-    }
+    // ========= Helper Functions =========
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const isUpcoming = (dateStr) => Boolean(dateStr && dateStr > todayStr());
+    const getMember = (id) => MEMBERS.find(m => m.id === id);
+    const unitLabel = (id) => SUBUNITS[id]?.label || getMember(id)?.name || id;
+    const unitIncludes = (unitId, memberId) => unitId === memberId || Boolean(SUBUNITS[unitId]?.members.includes(memberId));
+    const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    function unitIncludesMember(unitId, memberId) {
-      if (unitId === memberId) return true;
-      if (SUBUNITS[unitId]) return SUBUNITS[unitId].members.includes(memberId);
-      return false;
+    function formatMoney(num, hidden) {
+      const cur = state.settings.currency || 'HK$';
+      if (hidden) return `${cur}****`;
+      return `${cur} ${Number(num || 0).toLocaleString('en-HK', { maximumFractionDigits: 2 })}`;
     }
 
     function renderUnitIcons(unitId) {
-      if (unitId === 'SJ') {
-        return `<img src="Logo.GIF" alt="SJ" title="SJ 團體" />`;
-      }
+      if (unitId === 'SJ') return `<img src="Logo.GIF" alt="SJ" title="SJ 團體" />`;
       if (SUBUNITS[unitId]) {
         return SUBUNITS[unitId].members.map(mid => {
           const m = getMember(mid);
@@ -885,150 +955,218 @@
       return m ? `<img src="${m.head}" alt="${m.name}" title="${m.name}" />` : '';
     }
 
-    function badgeClass(status) {
-      if (status === '已收到' || status === '已觀看') return 'badge-ok';
-      if (status === '預購中' || status === '待觀看') return 'badge-warn';
-      return 'badge-wait';
+    function applySettings() {
+      const s = state.settings;
+      document.documentElement.style.setProperty('--card-opacity', (s.opacity / 100).toFixed(2));
+      document.documentElement.style.setProperty('--card-blur', `${s.blur}px`);
+      document.getElementById('coverTitle').textContent = s.title || '我的追星紀錄';
+      document.getElementById('appTitle').textContent = s.title || '我的追星紀錄';
+      document.title = s.tabTitle || s.title || 'SUPER JUNIOR 追星紀錄';
+      document.querySelectorAll('.curLabel').forEach(el => el.textContent = s.currency || 'HK$');
+      document.getElementById('totalSpendCard').classList.toggle('hidden', !s.showSpendCard);
+
+      // Main background
+      if (s.customBg) {
+        document.body.style.backgroundImage = `url(${s.customBg})`;
+        document.body.classList.add('has-custom-bg');
+      } else {
+        document.body.style.backgroundImage = '';
+        document.body.classList.remove('has-custom-bg');
+      }
+
+      // Cover background
+      const coverEl = document.getElementById('coverScreen');
+      if (s.coverBgMode === 'team') {
+        coverEl.style.backgroundImage = "url('Team.PNG')";
+        coverEl.classList.add('has-cover-bg');
+      } else if (s.coverBgMode === 'gradient') {
+        coverEl.style.backgroundImage = 'linear-gradient(135deg, #dcebff 0%, #b7d4ff 48%, #79aef7 100%)';
+        coverEl.classList.add('has-cover-bg');
+      } else if (s.coverBgMode === 'custom' && s.customCoverBg) {
+        coverEl.style.backgroundImage = `url(${s.customCoverBg})`;
+        coverEl.classList.add('has-cover-bg');
+      } else {
+        coverEl.style.backgroundImage = '';
+        coverEl.classList.remove('has-cover-bg');
+      }
     }
 
-    function formatMoney(num, hidden) {
-      if (hidden) return '$****';
-      return '$' + Number(num || 0).toLocaleString('en-HK', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      })[s]);
-    }
-
-    // ========= 4. 分頁切換與私隱 =========
-    function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-      document.getElementById('tab-concerts').classList.toggle('hidden', tab !== 'concerts');
-      document.getElementById('tab-md').classList.toggle('hidden', tab !== 'md');
-      document.getElementById('addPrimaryBtn').textContent = tab === 'concerts' ? '＋ 新增演唱會' : '＋ 新增 MD 訂單';
-    }
-
-    function openPrimaryModal() {
-      if (currentTab === 'concerts') openConcertModal();
-      else openOrderModal();
-    }
-
-    function togglePrivacy(type) {
-      if (type === 'concert') hideConcertSpend = !hideConcertSpend;
-      else hideMdSpend = !hideMdSpend;
+    function enterDiary() {
+      document.getElementById('coverScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
       renderAll();
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+    function showCover() {
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('coverScreen').classList.remove('hidden');
+      updateCoverCount();
     }
 
-    // ========= 5. 渲染畫面 =========
+    function updateCoverCount() {
+      const done = state.concerts.filter(c => !isUpcoming(c.date)).length;
+      document.getElementById('coverCount').textContent = `已完成 ${done} 場回憶`;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      ['posters', 'upcoming', 'details', 'stats', 'md'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.getElementById('concertFilters').classList.toggle('hidden', tab === 'stats' || tab === 'md');
+    }
+
+    function openPrimaryModal() {
+      if (currentTab === 'md') openOrderModal();
+      else openConcertModal();
+    }
+
+    function toggleSpendPrivacy(type) {
+      if (type === 'concert') hideConcertSpend = !hideConcertSpend;
+      else hideMdSpend = !hideMdSpend;
+      renderStats();
+      if (currentTab === 'details' || currentTab === 'upcoming') renderDetails();
+      if (currentTab === 'md') renderMd();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // ========= Rendering =========
     function renderAll() {
+      applySettings();
+      updateCoverCount();
+      renderStats();
       renderCountdown();
-      renderFilters();
-      renderConcerts();
+      populateConcertFilters();
+      renderPosters();
+      renderDetails();
+      renderStatsTab();
       renderMd();
     }
 
+    function renderStats() {
+      const doneList = state.concerts.filter(c => !isUpcoming(c.date));
+      const upcomingList = state.concerts.filter(c => isUpcoming(c.date));
+      const concertTotal = doneList.reduce((s, c) => s + Number(c.price || 0), 0);
+      const mdTotal = state.orders.reduce((s, o) => {
+        const sub = (o.items || []).reduce((ss, it) => ss + Number(it.price || 0) * Number(it.qty || 1), 0);
+        return s + sub + Number(o.shipping || 0);
+      }, 0);
+
+      document.getElementById('statWatched').textContent = `${doneList.length} 場`;
+      document.getElementById('upcomingCount').textContent = upcomingList.length;
+      document.getElementById('statConcertSpend').textContent = formatMoney(concertTotal, hideConcertSpend);
+      document.getElementById('statMdSpend').textContent = formatMoney(mdTotal, hideMdSpend);
+    }
+
     function renderCountdown() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const upcoming = state.concerts
-        .filter(c => c.status === '待觀看' && c.date)
-        .map(c => ({ ...c, diff: Math.ceil((new Date(c.date + 'T00:00:00') - today) / 86400000) }))
-        .filter(c => c.diff >= 0)
-        .sort((a, b) => a.diff - b.diff)[0];
-
-      const textEl = document.getElementById('countdownText');
-      const imgEl = document.getElementById('countdownImg');
-      if (upcoming) {
-        textEl.textContent = `距離下一場：${upcoming.title} · 倒數 ${upcoming.diff} 日`;
-        const m = getMember(upcoming.unit);
-        imgEl.src = m ? m.jump : 'Kyuhyun_jump.GIF';
-      } else {
-        textEl.textContent = '暫未有即將舉行嘅場次';
-        imgEl.src = 'Kyuhyun_jump.GIF';
-      }
-    }
-
-    function renderFilters() {
-      // Concert unit filters
-      const cWrap = document.getElementById('concertUnitFilters');
-      cWrap.innerHTML = `<button class="member-chip ${concertUnitFilter === 'ALL' ? 'active' : ''}" onclick="concertUnitFilter='ALL';renderAll()">全部</button>` +
-        Object.entries(SUBUNITS).map(([id, v]) =>
-          `<button class="member-chip ${concertUnitFilter === id ? 'active' : ''}" onclick="concertUnitFilter='${id}';renderAll()">${v.label}</button>`
-        ).join('') +
-        MEMBERS.map(m =>
-          `<button class="member-chip ${concertUnitFilter === m.id ? 'active' : ''}" onclick="concertUnitFilter='${m.id}';renderAll()">
-            <img src="${m.head}" alt="${m.name}" />${m.name}
-          </button>`
-        ).join('');
-
-      // MD member filters
-      const mWrap = document.getElementById('mdMemberFilters');
-      mWrap.innerHTML = `<button class="member-chip ${mdMemberFilter === 'ALL' ? 'active' : ''}" onclick="mdMemberFilter='ALL';renderAll()">全部</button>` +
-        MEMBERS.map(m =>
-          `<button class="member-chip ${mdMemberFilter === m.id ? 'active' : ''}" onclick="mdMemberFilter='${m.id}';renderAll()">
-            <img src="${m.head}" alt="${m.name}" />${m.name}
-          </button>`
-        ).join('');
-    }
-
-    function renderConcerts() {
-      const watched = state.concerts.filter(c => c.status === '已觀看').length;
-      const upcoming = state.concerts.filter(c => c.status === '待觀看').length;
-      const spend = state.concerts.reduce((s, c) => s + Number(c.price || 0), 0);
-
-      document.getElementById('statWatched').textContent = `${watched} 場`;
-      document.getElementById('statUpcoming').textContent = `${upcoming} 場`;
-      document.getElementById('statConcertSpend').textContent = formatMoney(spend, hideConcertSpend);
-
-      const list = state.concerts
-        .filter(c => concertUnitFilter === 'ALL' || c.unit === concertUnitFilter || unitIncludesMember(c.unit, concertUnitFilter))
-        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-      const el = document.getElementById('concertsList');
-      if (!list.length) {
-        el.innerHTML = `<div class="empty-state glass" style="grid-column:1/-1;">未有符合條件嘅演唱會紀錄 💙</div>`;
+      const banner = document.getElementById('countdownBanner');
+      if (!state.settings.showCountdown) {
+        banner.classList.add('hidden');
         return;
       }
+      const today = new Date(); today.setHours(0,0,0,0);
+      const next = state.concerts
+        .filter(c => isUpcoming(c.date))
+        .map(c => ({ ...c, diff: Math.ceil((new Date(c.date + 'T00:00:00') - today) / 86400000) }))
+        .sort((a, b) => a.diff - b.diff)[0];
+      if (!next) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      document.getElementById('countdownTitle').textContent = next.title;
+      document.getElementById('countdownDate').textContent = next.date;
+      document.getElementById('countdownDays').textContent = `仲有 ${next.diff} 日`;
+      document.getElementById('countdownImg').src = getMember(next.unit)?.jump || 'Kyuhyun_jump.GIF';
+    }
 
-      el.innerHTML = list.map(c => {
-        let visualHtml = '';
-        if (c.unit === 'SJ') {
-          visualHtml = `<img src="Team.PNG" class="team-img" alt="Super Junior" />`;
-        } else if (SUBUNITS[c.unit]) {
-          visualHtml = SUBUNITS[c.unit].members.map(mid => {
-            const m = getMember(mid);
-            return m ? `<img src="${m.head}" class="head-img" alt="${m.name}" />` : '';
-          }).join('');
-        } else {
-          const m = getMember(c.unit);
-          visualHtml = m ? `<img src="${m.whole}" class="whole-img" alt="${m.name}" />` : '';
-        }
+    function populateConcertFilters() {
+      const ySel = document.getElementById('filterYear');
+      const rSel = document.getElementById('filterRegion');
+      const curY = ySel.value || 'ALL';
+      const curR = rSel.value || 'ALL';
+      const years = [...new Set(state.concerts.map(c => (c.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
+      const regions = [...new Set(state.concerts.map(c => c.region).filter(Boolean))].sort();
+      ySel.innerHTML = `<option value="ALL">全部年份</option>` + years.map(y => `<option value="${y}">${y} 年</option>`).join('');
+      rSel.innerHTML = `<option value="ALL">全部國家/地區</option>` + regions.map(r => `<option value="${r}">${escapeHtml(r)}</option>`).join('');
+      ySel.value = years.includes(curY) ? curY : 'ALL';
+      rSel.value = regions.includes(curR) ? curR : 'ALL';
+    }
 
+    function getFilteredConcerts(onlyUpcoming) {
+      const y = document.getElementById('filterYear').value;
+      const r = document.getElementById('filterRegion').value;
+      const sortDir = document.getElementById('filterSort').value;
+      return state.concerts
+        .filter(c => onlyUpcoming ? isUpcoming(c.date) : !isUpcoming(c.date))
+        .filter(c => y === 'ALL' || (c.date || '').startsWith(y))
+        .filter(c => r === 'ALL' || c.region === r)
+        .sort((a, b) => sortDir === 'asc' ? (a.date || '').localeCompare(b.date || '') : (b.date || '').localeCompare(a.date || ''));
+    }
+
+    function renderPosters() {
+      const list = getFilteredConcerts(false);
+      const wrap = document.getElementById('tab-posters');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-state glass">暫未有已完成嘅演唱會海報紀錄 💙</div>`;
+        return;
+      }
+      const byYear = {};
+      list.forEach(c => {
+        const y = (c.date || '未知').slice(0, 4);
+        (byYear[y] ||= []).push(c);
+      });
+      wrap.innerHTML = Object.entries(byYear).sort((a, b) => b[0].localeCompare(a[0])).map(([y, items]) => `
+        <div class="year-heading">${y} 年（${items.length} 場）</div>
+        <div class="poster-grid">
+          ${items.map(c => {
+            const thumb = c.poster
+              ? `<img src="${c.poster}" class="cover-photo" alt="${escapeHtml(c.title)}" />`
+              : c.unit === 'SJ'
+                ? `<img src="Team.PNG" class="fallback-team" alt="SJ" />`
+                : `<img src="${getMember(c.unit)?.whole || 'Logo.GIF'}" class="fallback-whole" alt="${escapeHtml(unitLabel(c.unit))}" />`;
+            return `
+              <div class="poster-card" onclick="openConcertModal('${c.id}')">
+                <div class="poster-thumb">${thumb}</div>
+                <div class="poster-info">
+                  <strong>${escapeHtml(c.title)}</strong>
+                  <span>${escapeHtml(c.date)} · ${escapeHtml(c.region || '—')}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderConcertCards(list) {
+      if (!list.length) return `<div class="empty-state glass">暫無紀錄 💙</div>`;
+      return `<div class="cards-list">` + list.map(c => {
+        const visual = c.unit === 'SJ'
+          ? `<img src="Team.PNG" class="team-img" alt="SJ" />`
+          : SUBUNITS[c.unit]
+            ? SUBUNITS[c.unit].members.map(mid => `<img src="${getMember(mid).head}" class="head-img" alt="${mid}" />`).join('')
+            : `<img src="${getMember(c.unit)?.whole || 'Logo.GIF'}" class="whole-img" alt="${c.unit}" />`;
+        const up = isUpcoming(c.date);
         return `
-          <div class="concert-card glass">
-            <div class="concert-top">
+          <div class="record-card glass">
+            <div class="record-top">
               <div>
-                <div class="concert-title">${escapeHtml(c.title)}</div>
-                <div class="concert-meta">
-                  📅 ${escapeHtml(c.date || '—')} ｜ 📍 ${escapeHtml(c.venue || '—')}<br/>
+                <div class="record-title">${escapeHtml(c.title)}</div>
+                <div class="record-meta">
+                  📅 ${escapeHtml(c.date)} ｜ 📍 ${escapeHtml(c.region || '—')} ${escapeHtml(c.venue || '')}<br/>
                   💺 ${escapeHtml(c.seat || '未填座位')} ｜ 票價：${formatMoney(c.price, hideConcertSpend)}
                 </div>
               </div>
-              <span class="badge ${badgeClass(c.status)}">${escapeHtml(c.status)}</span>
+              <span class="badge ${up ? 'badge-warn' : 'badge-ok'}">${up ? '即將到來' : '已完成'}</span>
             </div>
-            ${c.notes ? `<div style="font-size:0.84rem;color:var(--text-main);">${escapeHtml(c.notes)}</div>` : ''}
-            <div class="concert-visual">${visualHtml}</div>
+            ${c.notes ? `<div style="font-size:0.84rem;">${escapeHtml(c.notes)}</div>` : ''}
+            <div class="record-visual">${visual}</div>
             <div class="card-footer">
-              <span style="color:var(--text-sub);font-weight:600;">${escapeHtml(unitLabel(c.unit))}</span>
+              <span style="font-size:0.8rem;font-weight:700;color:var(--text-sub);">${escapeHtml(unitLabel(c.unit))}</span>
               <div style="display:flex;gap:6px;">
                 <button class="btn" onclick="openConcertModal('${c.id}')">編輯</button>
                 <button class="btn btn-danger" onclick="deleteConcert('${c.id}')">刪除</button>
@@ -1036,61 +1174,79 @@
             </div>
           </div>
         `;
-      }).join('');
+      }).join('') + `</div>`;
     }
 
-    function unitLabel(unitId) {
-      if (SUBUNITS[unitId]) return SUBUNITS[unitId].label;
-      const m = getMember(unitId);
-      return m ? m.name : unitId;
+    function renderDetails() {
+      document.getElementById('tab-upcoming').innerHTML = renderConcertCards(getFilteredConcerts(true));
+      document.getElementById('tab-details').innerHTML = renderConcertCards(getFilteredConcerts(false));
+    }
+
+    function renderStatsTab() {
+      const done = state.concerts.filter(c => !isUpcoming(c.date));
+      const counts = {};
+      done.forEach(c => { counts[c.unit] = (counts[c.unit] || 0) + 1; });
+      const mdCounts = {};
+      state.orders.forEach(o => (o.items || []).forEach(it => {
+        const q = Number(it.qty || 1);
+        mdCounts[it.unit] = (mdCounts[it.unit] || 0) + q;
+      }));
+
+      const buildRank = (obj, unit) => Object.entries(obj)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `
+          <div class="rank-row">
+            <div class="rank-left">${renderUnitIcons(k)} <span>${escapeHtml(unitLabel(k))}</span></div>
+            <strong>${v} ${unit}</strong>
+          </div>
+        `).join('') || `<div style="font-size:0.84rem;color:var(--text-sub);">暫無數據</div>`;
+
+      document.getElementById('tab-stats').innerHTML = `
+        <div class="cards-list">
+          <div class="record-card glass">
+            <h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🎤 演唱會演出單位排行</h3>
+            ${buildRank(counts, '場')}
+          </div>
+          <div class="record-card glass">
+            <h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🛍️ MD 周邊入手排行</h3>
+            ${buildRank(mdCounts, '件')}
+          </div>
+        </div>
+      `;
     }
 
     function renderMd() {
-      let owned = 0, pending = 0, totalSpend = 0;
-      state.orders.forEach(o => {
-        totalSpend += Number(o.shipping || 0);
-        (o.items || []).forEach(it => {
-          const q = Number(it.qty || 1);
-          totalSpend += Number(it.price || 0) * q;
-          if (it.status === '已收到') owned += q;
-          else pending += q;
-        });
-      });
+      const chipsWrap = document.getElementById('mdMemberChips');
+      chipsWrap.innerHTML = `<button class="member-chip ${mdMemberFilter === 'ALL' ? 'active' : ''}" onclick="mdMemberFilter='ALL';renderMd()">全部</button>` +
+        MEMBERS.map(m => `<button class="member-chip ${mdMemberFilter === m.id ? 'active' : ''}" onclick="mdMemberFilter='${m.id}';renderMd()"><img src="${m.head}" alt="${m.name}" />${m.name}</button>`).join('');
 
-      document.getElementById('statMdOwned').textContent = `${owned} 件`;
-      document.getElementById('statMdPending').textContent = `${pending} 件`;
-      document.getElementById('statMdSpend').textContent = formatMoney(totalSpend, hideMdSpend);
-
-      const catFilter = document.getElementById('mdCatFilter').value;
-      const filteredOrders = state.orders
-        .map(o => {
-          const matchingItems = (o.items || []).filter(it => {
-            const mOk = mdMemberFilter === 'ALL' || unitIncludesMember(it.unit, mdMemberFilter);
-            const cOk = catFilter === 'ALL' || it.category === catFilter;
-            return mOk && cOk;
-          });
-          return { ...o, matchingItems };
-        })
+      const cat = document.getElementById('mdCatFilter').value;
+      const filtered = state.orders
+        .map(o => ({
+          ...o,
+          matchingItems: (o.items || []).filter(it =>
+            (mdMemberFilter === 'ALL' || unitIncludes(it.unit, mdMemberFilter)) &&
+            (cat === 'ALL' || it.category === cat)
+          )
+        }))
         .filter(o => o.matchingItems.length > 0)
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       const el = document.getElementById('ordersList');
-      if (!filteredOrders.length) {
-        el.innerHTML = `<div class="empty-state glass">未有符合條件嘅 MD 訂單紀錄 🛍️</div>`;
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state glass">暫未有符合條件嘅 MD 訂單紀錄 🛍️</div>`;
         return;
       }
 
-      el.innerHTML = filteredOrders.map(o => {
-        const subTotal = (o.items || []).reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
-        const orderTotal = subTotal + Number(o.shipping || 0);
+      el.innerHTML = filtered.map(o => {
+        const sub = (o.items || []).reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
+        const total = sub + Number(o.shipping || 0);
         return `
           <div class="order-card glass">
             <div class="order-header">
               <div>
-                <div class="order-title">${escapeHtml(o.title)}</div>
-                <div class="order-meta">
-                  日期：${escapeHtml(o.date || '—')} ｜ 渠道：${escapeHtml(o.channel || '—')} ｜ 運費：${formatMoney(o.shipping, hideMdSpend)} ｜ 整單總計：<strong>${formatMoney(orderTotal, hideMdSpend)}</strong>
-                </div>
+                <div class="record-title">${escapeHtml(o.title)}</div>
+                <div class="record-meta">日期：${escapeHtml(o.date)} ｜ 渠道：${escapeHtml(o.channel || '—')} ｜ 運費：${formatMoney(o.shipping, hideMdSpend)} ｜ 整單：<strong>${formatMoney(total, hideMdSpend)}</strong></div>
               </div>
               <div style="display:flex;gap:6px;">
                 <button class="btn" onclick="openOrderModal('${o.id}')">編輯</button>
@@ -1099,14 +1255,11 @@
             </div>
             ${o.matchingItems.map(it => `
               <div class="order-item-row">
-                <div class="item-name-cell">
-                  <span class="item-icons">${renderUnitIcons(it.unit)}</span>
-                  <span>${escapeHtml(it.name)}</span>
-                </div>
+                <div class="item-name-cell"><span class="item-icons">${renderUnitIcons(it.unit)}</span><span>${escapeHtml(it.name)}</span></div>
                 <div style="color:var(--text-sub);">${escapeHtml(unitLabel(it.unit))} · ${escapeHtml(it.category)}</div>
                 <div>×${Number(it.qty || 1)}</div>
                 <div>${formatMoney(it.price, hideMdSpend)}</div>
-                <div><span class="badge ${badgeClass(it.status)}">${escapeHtml(it.status)}</span></div>
+                <div><span class="badge ${it.status === '已收到' ? 'badge-ok' : it.status === '預購中' ? 'badge-warn' : 'badge-wait'}">${escapeHtml(it.status)}</span></div>
               </div>
             `).join('')}
           </div>
@@ -1114,57 +1267,66 @@
       }).join('');
     }
 
-    // ========= 6. 演唱會 CRUD =========
-    function populateUnitSelect(selectEl, selectedValue) {
-      selectEl.innerHTML = ALL_UNIT_OPTIONS.map(o =>
-        `<option value="${o.id}" ${o.id === selectedValue ? 'selected' : ''}>${o.label}</option>`
-      ).join('');
-    }
-
+    // ========= CRUD: Concerts =========
     function openConcertModal(id = '') {
-      populateUnitSelect(document.getElementById('cUnit'), 'SJ');
-      document.getElementById('concertId').value = id;
+      const unitSel = document.getElementById('cUnit');
+      unitSel.innerHTML = ALL_UNIT_OPTIONS.map(o => `<option value="${o.id}">${o.label}</option>`).join('');
+      document.getElementById('cId').value = id;
+      document.getElementById('cPosterFile').value = '';
       if (id) {
         const c = state.concerts.find(x => x.id === id);
         if (!c) return;
-        document.getElementById('concertModalTitle').textContent = '編輯演唱會 / 活動';
+        document.getElementById('concertModalTitle').textContent = '編輯演唱會紀錄';
         document.getElementById('cTitle').value = c.title || '';
         document.getElementById('cUnit').value = c.unit || 'SJ';
         document.getElementById('cDate').value = c.date || '';
+        document.getElementById('cRegion').value = c.region || '';
         document.getElementById('cVenue').value = c.venue || '';
         document.getElementById('cSeat').value = c.seat || '';
         document.getElementById('cPrice').value = c.price || 0;
-        document.getElementById('cStatus').value = c.status || '待觀看';
         document.getElementById('cNotes').value = c.notes || '';
       } else {
-        document.getElementById('concertModalTitle').textContent = '新增演唱會 / 活動';
+        document.getElementById('concertModalTitle').textContent = '新增演唱會紀錄';
         document.getElementById('concertForm').reset();
         document.getElementById('cUnit').value = 'SJ';
-        document.getElementById('cDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('cDate').value = todayStr();
       }
-      document.getElementById('concertModal').classList.add('open');
+      openModal('concertModal');
     }
 
     function saveConcert(e) {
       e.preventDefault();
-      const id = document.getElementById('concertId').value || ('c_' + Date.now());
-      const data = {
-        id,
-        title: document.getElementById('cTitle').value.trim(),
-        unit: document.getElementById('cUnit').value,
-        date: document.getElementById('cDate').value,
-        venue: document.getElementById('cVenue').value.trim(),
-        seat: document.getElementById('cSeat').value.trim(),
-        price: Number(document.getElementById('cPrice').value || 0),
-        status: document.getElementById('cStatus').value,
-        notes: document.getElementById('cNotes').value.trim(),
+      const id = document.getElementById('cId').value || ('c_' + Date.now());
+      const existing = state.concerts.find(x => x.id === id);
+      const fileInput = document.getElementById('cPosterFile');
+
+      const finalize = (posterData) => {
+        const rec = {
+          id,
+          title: document.getElementById('cTitle').value.trim(),
+          unit: document.getElementById('cUnit').value,
+          date: document.getElementById('cDate').value,
+          region: document.getElementById('cRegion').value.trim(),
+          venue: document.getElementById('cVenue').value.trim(),
+          seat: document.getElementById('cSeat').value.trim(),
+          price: Number(document.getElementById('cPrice').value || 0),
+          notes: document.getElementById('cNotes').value.trim(),
+          poster: posterData !== undefined ? posterData : (existing?.poster || '')
+        };
+        const idx = state.concerts.findIndex(x => x.id === id);
+        if (idx >= 0) state.concerts[idx] = rec; else state.concerts.push(rec);
+        saveState();
+        closeModal('concertModal');
+        renderAll();
       };
-      const idx = state.concerts.findIndex(x => x.id === id);
-      if (idx >= 0) state.concerts[idx] = data;
-      else state.concerts.push(data);
-      saveState();
-      closeModal('concertModal');
-      renderAll();
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => finalize(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finalize(undefined);
+      }
     }
 
     function deleteConcert(id) {
@@ -1174,12 +1336,11 @@
       renderAll();
     }
 
-    // ========= 7. MD 訂單 + 細項 CRUD =========
+    // ========= CRUD: MD Orders =========
     function openOrderModal(id = '') {
-      document.getElementById('orderId').value = id;
-      const container = document.getElementById('editorItemsContainer');
-      container.innerHTML = '';
-
+      document.getElementById('oId').value = id;
+      const box = document.getElementById('editorItemsContainer');
+      box.innerHTML = '';
       if (id) {
         const o = state.orders.find(x => x.id === id);
         if (!o) return;
@@ -1193,10 +1354,10 @@
       } else {
         document.getElementById('orderModalTitle').textContent = '新增 MD 訂單';
         document.getElementById('orderForm').reset();
-        document.getElementById('oDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('oDate').value = todayStr();
         addEditorItemRow();
       }
-      document.getElementById('orderModal').classList.add('open');
+      openModal('orderModal');
     }
 
     function addEditorItemRow(it = {}) {
@@ -1205,7 +1366,7 @@
       row.innerHTML = `
         <input type="text" class="it-name" placeholder="Item 名稱" required value="${escapeHtml(it.name || '')}" />
         <select class="it-unit">${ALL_UNIT_OPTIONS.map(o => `<option value="${o.id}" ${o.id === (it.unit || 'Kyuhyun') ? 'selected' : ''}>${o.label}</option>`).join('')}</select>
-        <select class="it-cat">${CATEGORIES.map(cat => `<option value="${cat}" ${cat === (it.category || '小卡/紙類') ? 'selected' : ''}>${cat}</option>`).join('')}</select>
+        <select class="it-cat">${CATEGORIES.map(c => `<option value="${c}" ${c === (it.category || '小卡/紙類') ? 'selected' : ''}>${c}</option>`).join('')}</select>
         <input type="number" class="it-price" placeholder="單價" min="0" step="0.01" value="${it.price ?? 0}" />
         <input type="number" class="it-qty" placeholder="數量" min="1" value="${it.qty ?? 1}" />
         <select class="it-status">
@@ -1221,10 +1382,7 @@
     function saveOrder(e) {
       e.preventDefault();
       const rows = Array.from(document.querySelectorAll('#editorItemsContainer .editor-item-row'));
-      if (!rows.length) {
-        alert('請最少新增一個細項 Item！');
-        return;
-      }
+      if (!rows.length) return alert('請最少新增一個細項 Item！');
       const items = rows.map(r => ({
         name: r.querySelector('.it-name').value.trim(),
         unit: r.querySelector('.it-unit').value,
@@ -1233,8 +1391,8 @@
         qty: Math.max(1, Number(r.querySelector('.it-qty').value || 1)),
         status: r.querySelector('.it-status').value,
       }));
-      const id = document.getElementById('orderId').value || ('o_' + Date.now());
-      const data = {
+      const id = document.getElementById('oId').value || ('o_' + Date.now());
+      const rec = {
         id,
         title: document.getElementById('oTitle').value.trim(),
         date: document.getElementById('oDate').value,
@@ -1244,26 +1402,103 @@
         items,
       };
       const idx = state.orders.findIndex(x => x.id === id);
-      if (idx >= 0) state.orders[idx] = data;
-      else state.orders.push(data);
+      if (idx >= 0) state.orders[idx] = rec; else state.orders.push(rec);
       saveState();
       closeModal('orderModal');
       renderAll();
     }
 
     function deleteOrder(id) {
-      if (!confirm('確定刪除呢張 MD 訂單（連同入面所有細項）？')) return;
+      if (!confirm('確定刪除呢張 MD 訂單？')) return;
       state.orders = state.orders.filter(x => x.id !== id);
       saveState();
       renderAll();
     }
 
-    // ========= 8. 匯出 / 匯入備份 =========
+    // ========= Settings & Year Review & Backup =========
+    function openSettingsModal() {
+      const s = state.settings;
+      document.getElementById('sTitle').value = s.title || '';
+      document.getElementById('sTabTitle').value = s.tabTitle || '';
+      document.getElementById('sCurrency').value = s.currency || 'HK$';
+      document.getElementById('sYtUrl').value = s.ytUrl || '';
+      document.getElementById('sShowSpendCard').checked = Boolean(s.showSpendCard);
+      document.getElementById('sShowCountdown').checked = Boolean(s.showCountdown);
+      document.getElementById('sOpacity').value = s.opacity;
+      document.getElementById('sOpacityVal').textContent = s.opacity;
+      document.getElementById('sBlur').value = s.blur;
+      document.getElementById('sBlurVal').textContent = s.blur;
+      document.getElementById('sBgFile').value = '';
+      document.getElementById('sCoverBgMode').value = s.coverBgMode || 'same';
+      document.getElementById('sCoverBgFile').value = '';
+      openModal('settingsModal');
+    }
+
+    function saveSettings() {
+      const s = state.settings;
+      s.title = document.getElementById('sTitle').value.trim() || '我的追星紀錄';
+      s.tabTitle = document.getElementById('sTabTitle').value.trim();
+      s.currency = document.getElementById('sCurrency').value;
+      s.ytUrl = document.getElementById('sYtUrl').value.trim();
+      s.showSpendCard = document.getElementById('sShowSpendCard').checked;
+      s.showCountdown = document.getElementById('sShowCountdown').checked;
+      s.opacity = Number(document.getElementById('sOpacity').value);
+      s.blur = Number(document.getElementById('sBlur').value);
+      s.coverBgMode = document.getElementById('sCoverBgMode').value;
+
+      const bgFile = document.getElementById('sBgFile').files[0];
+      const coverFile = document.getElementById('sCoverBgFile').files[0];
+
+      const readFile = (file) => new Promise((resolve) => {
+        if (!file) return resolve(null);
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.readAsDataURL(file);
+      });
+
+      Promise.all([readFile(bgFile), readFile(coverFile)]).then(([bgData, coverData]) => {
+        if (bgData) s.customBg = bgData;
+        if (coverData) {
+          s.customCoverBg = coverData;
+          s.coverBgMode = 'custom';
+        }
+        saveState();
+        closeModal('settingsModal');
+        renderAll();
+      });
+    }
+
+    function clearCustomBg() {
+      state.settings.customBg = '';
+      saveState();
+      applySettings();
+    }
+
+    function clearCoverBg() {
+      state.settings.customCoverBg = '';
+      if (state.settings.coverBgMode === 'custom') state.settings.coverBgMode = 'same';
+      saveState();
+      applySettings();
+    }
+
+    function openYearReview() {
+      const year = String(new Date().getFullYear());
+      const cYear = state.concerts.filter(c => !isUpcoming(c.date) && (c.date || '').startsWith(year));
+      const oYear = state.orders.filter(o => (o.date || '').startsWith(year));
+      const itemsCount = oYear.reduce((s, o) => s + (o.items || []).reduce((ss, it) => ss + Number(it.qty || 1), 0), 0);
+      document.getElementById('yearReviewContent').innerHTML = `
+        <p><strong>${year} 年追星總結 💙</strong></p>
+        <p>🎤 共完成觀看：<strong>${cYear.length} 場</strong> 演唱會</p>
+        <p>🛍️ 共落單：<strong>${oYear.length} 張</strong> MD 訂單（合計 <strong>${itemsCount} 件</strong> 周邊）</p>
+      `;
+      openModal('yearReviewModal');
+    }
+
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `SJ_record_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `SJ_record_backup_${todayStr()}.json`;
       a.click();
       URL.revokeObjectURL(a.href);
     }
@@ -1274,15 +1509,18 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed.concerts) && Array.isArray(parsed.orders)) {
-            state = parsed;
+          const p = JSON.parse(reader.result);
+          if (Array.isArray(p.concerts) && Array.isArray(p.orders)) {
+            state = {
+              settings: { ...defaultState().settings, ...(p.settings || {}) },
+              concerts: p.concerts,
+              orders: p.orders
+            };
             saveState();
+            closeModal('backupModal');
             renderAll();
             alert('備份匯入成功！💙');
-          } else {
-            alert('檔案格式唔啱，請選擇正確嘅 JSON 備份檔。');
-          }
+          } else alert('檔案格式唔啱。');
         } catch {
           alert('讀取檔案失敗。');
         }
@@ -1291,8 +1529,9 @@
       e.target.value = '';
     }
 
-    // 初始化
-    renderAll();
+    // Init
+    applySettings();
+    updateCoverCount();
   </script>
 </body>
 </html>
