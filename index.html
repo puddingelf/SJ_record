@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SUPER JUNIOR 追星紀錄</title>
+  <link id="faviconLink" rel="icon" href="Logo.GIF" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="Logo.GIF" />
   <style>
     :root {
       --sapphire: #0047ab;
@@ -666,6 +668,14 @@
           <label>App / 瀏覽器分頁名稱（留空則跟隨書名）</label>
           <input type="text" id="sTabTitle" />
         </div>
+        <div class="form-group full">
+          <label>自訂 App 圖示 / Icon（建議正方形圖片，自動儲於本機）</label>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img id="sAppIconPreview" src="Logo.GIF" alt="Icon" style="width:40px;height:40px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid rgba(0,71,171,0.18);padding:2px;" />
+            <input type="file" id="sAppIconFile" accept="image/*" />
+          </div>
+          <button type="button" class="btn btn-danger" style="margin-top:6px;width:fit-content;" onclick="clearAppIcon()">還原預設 SJ Logo</button>
+        </div>
         <div class="form-group">
           <label>預設貨幣</label>
           <select id="sCurrency">
@@ -781,6 +791,7 @@
         settings: {
           title: '我的追星紀錄',
           tabTitle: '',
+          appIcon: '',
           currency: 'HK$',
           ytUrl: '',
           showSpendCard: true,
@@ -846,6 +857,12 @@
       document.querySelectorAll('.curLabel').forEach(el => el.textContent = s.currency || 'HK$');
       document.getElementById('concertSpendCard').classList.toggle('hidden', !s.showSpendCard);
       document.getElementById('mdSpendCard').classList.toggle('hidden', !s.showSpendCard);
+
+      const iconHref = s.appIcon || 'Logo.GIF';
+      const fav = document.getElementById('faviconLink');
+      const apple = document.getElementById('appleIconLink');
+      if (fav) fav.href = iconHref;
+      if (apple) apple.href = iconHref;
 
       if (s.customBg) {
         document.body.style.backgroundImage = `url(${s.customBg})`;
@@ -1315,6 +1332,8 @@
       const s = state.settings;
       document.getElementById('sTitle').value = s.title || '';
       document.getElementById('sTabTitle').value = s.tabTitle || '';
+      document.getElementById('sAppIconPreview').src = s.appIcon || 'Logo.GIF';
+      document.getElementById('sAppIconFile').value = '';
       document.getElementById('sCurrency').value = s.currency || 'HK$';
       document.getElementById('sYtUrl').value = s.ytUrl || '';
       document.getElementById('sShowSpendCard').checked = Boolean(s.showSpendCard);
@@ -1343,15 +1362,23 @@
 
       const bgFile = document.getElementById('sBgFile').files[0];
       const coverFile = document.getElementById('sCoverBgFile').files[0];
+      const iconFile = document.getElementById('sAppIconFile').files[0];
       const readFile = (f) => new Promise(res => { if (!f) return res(null); const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
 
-      Promise.all([readFile(bgFile), readFile(coverFile)]).then(([bgData, coverData]) => {
+      Promise.all([readFile(bgFile), readFile(coverFile), readFile(iconFile)]).then(([bgData, coverData, iconData]) => {
         if (bgData) s.customBg = bgData;
         if (coverData) { s.customCoverBg = coverData; s.coverBgMode = 'custom'; }
+        if (iconData) s.appIcon = iconData;
         saveState(); closeModal('settingsModal'); renderAll();
       });
     }
 
+    function clearAppIcon() {
+      state.settings.appIcon = '';
+      document.getElementById('sAppIconPreview').src = 'Logo.GIF';
+      saveState();
+      applySettings();
+    }
     function clearCustomBg() { state.settings.customBg = ''; saveState(); applySettings(); }
     function clearCoverBg() { state.settings.customCoverBg = ''; if (state.settings.coverBgMode === 'custom') state.settings.coverBgMode = 'same'; saveState(); applySettings(); }
 
