@@ -8,8 +8,7 @@
     :root {
       --sapphire: #0047ab;
       --sapphire-dark: #002e70;
-      --accent: #0047ab;
-      --card-opacity: 0.35;
+      --card-opacity: 0.42;
       --card-blur: 10px;
       --text-main: #0f2547;
       --text-sub: #3b5578;
@@ -35,7 +34,7 @@
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
-      padding: 16px 12px 96px;
+      padding: 14px 12px 100px;
     }
 
     body.has-custom-bg {
@@ -50,7 +49,7 @@
       background: rgba(255, 255, 255, var(--card-opacity));
       backdrop-filter: blur(var(--card-blur));
       -webkit-backdrop-filter: blur(var(--card-blur));
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.68);
       box-shadow: 0 8px 32px rgba(0, 46, 112, 0.14);
       border-radius: var(--radius);
     }
@@ -59,7 +58,7 @@
 
     /* ===== COVER SCREEN ===== */
     #coverScreen {
-      min-height: calc(100vh - 32px);
+      min-height: calc(100vh - 28px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -115,9 +114,7 @@
       margin-bottom: 18px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
-    .cover-slogan div {
-      font-size: 1.35rem;
-    }
+    .cover-slogan div { font-size: 1.35rem; }
 
     .cover-count { font-size: 0.92rem; opacity: 0.92; margin-bottom: 24px; }
 
@@ -136,221 +133,136 @@
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
       transition: transform 0.18s;
     }
-
     .cover-enter-btn:hover { transform: translateY(-2px); }
 
-    /* ===== MAIN APP HEADER & TOOLBAR ===== */
-    .header-card {
-      padding: 18px 20px;
-      margin-bottom: 12px;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-
+    /* ===== HEADER & TOOLBAR ===== */
+    .header-card { padding: 18px 20px; margin-bottom: 12px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
     .brand-row img { width: 34px; height: 34px; object-fit: contain; }
     .brand-row h1 { font-size: 1.38rem; color: var(--sapphire-dark); }
     .brand-note { font-size: 0.8rem; color: var(--text-sub); margin-bottom: 14px; }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      background: rgba(255, 255, 255, 0.78);
-      color: var(--sapphire-dark);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s ease;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+      border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.78); color: var(--sapphire-dark);
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.18s ease;
     }
-
     .btn:hover { background: #fff; transform: translateY(-1px); }
     .btn-primary { background: var(--sapphire); color: #fff; border-color: transparent; }
     .btn-primary:hover { background: var(--sapphire-dark); }
     .btn-danger { color: #b42318; background: rgba(255, 235, 235, 0.9); }
 
+    /* ===== 2 MAIN TABS ===== */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .main-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--sapphire-dark);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .main-tab-btn img { width: 26px; height: 26px; object-fit: contain; }
+    .main-tab-btn.active {
+      background: linear-gradient(135deg, var(--sapphire) 0%, #246ce0 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(0, 71, 171, 0.28);
+    }
+
     /* ===== STATS & COUNTDOWN ===== */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
-
-    .stat-card { padding: 14px 18px; }
-
+    .stat-card { padding: 14px 16px; }
     .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 4px;
+      font-size: 0.78rem; color: var(--text-sub);
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;
     }
-
-    .stat-value { font-size: 1.55rem; font-weight: 800; color: var(--sapphire-dark); }
-
-    .eye-btn {
-      border: none; background: transparent; cursor: pointer; font-size: 1rem; padding: 2px 5px;
-    }
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--sapphire-dark); }
+    .eye-btn { border: none; background: transparent; cursor: pointer; font-size: 1rem; padding: 2px 5px; }
 
     .countdown-card {
-      padding: 14px 18px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      padding: 14px 18px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-
     .countdown-left { display: flex; align-items: center; gap: 10px; }
     .countdown-left img { width: 42px; height: 42px; object-fit: contain; }
-    .countdown-title { font-weight: 800; font-size: 0.98rem; color: var(--sapphire-dark); }
+    .countdown-title { font-weight: 800; font-size: 0.96rem; color: var(--sapphire-dark); }
     .countdown-date { font-size: 0.8rem; color: var(--text-sub); }
     .countdown-pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--sapphire);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.88rem;
-      white-space: nowrap;
+      padding: 6px 14px; border-radius: 999px; background: var(--sapphire);
+      color: #fff; font-weight: 800; font-size: 0.86rem; white-space: nowrap;
     }
 
-    /* ===== NAV TABS ===== */
-    .tabs-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
+    /* ===== SUB TABS (Scrollable) ===== */
+    .sub-tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none;
     }
-    .tabs-scroll::-webkit-scrollbar { display: none; }
-
-    .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--sapphire-dark);
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.68); color: var(--sapphire-dark);
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-
-    .tab-btn img { width: 20px; height: 20px; object-fit: contain; }
-    .tab-btn.active {
-      background: var(--sapphire);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 5px 14px rgba(0, 71, 171, 0.28);
-    }
+    .sub-tab-btn.active { background: var(--sapphire); color: #fff; border-color: transparent; }
 
     /* ===== FILTERS ===== */
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
     select.filter-select {
-      padding: 7px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.82);
-      color: var(--text-main);
-      font-size: 0.84rem;
-      font-weight: 600;
+      padding: 7px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.84); color: var(--text-main); font-size: 0.84rem; font-weight: 600;
     }
-
     .member-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 71, 171, 0.16);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--text-main);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+      border-radius: 999px; border: 1px solid rgba(0, 71, 171, 0.16);
+      background: rgba(255, 255, 255, 0.72); color: var(--text-main);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
     .member-chip img { width: 20px; height: 20px; object-fit: contain; }
     .member-chip.active { background: var(--sapphire); color: #fff; border-color: var(--sapphire); }
 
-    /* ===== POSTER WALL ===== */
+    /* ===== POSTERS & CARDS ===== */
     .year-heading {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.82);
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--sapphire-dark);
-      margin: 10px 0;
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84); font-size: 0.88rem; font-weight: 800;
+      color: var(--sapphire-dark); margin: 10px 0;
     }
-
-    .poster-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .poster-card {
-      border-radius: 16px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+      background: rgba(255, 255, 255, 0.76); border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 6px 18px rgba(0, 46, 112, 0.14);
-      transition: transform 0.18s;
     }
-    .poster-card:hover { transform: translateY(-3px); }
-
     .poster-thumb {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: linear-gradient(135deg, #c9e0ff, #8ab9ff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
+      width: 100%; aspect-ratio: 3 / 4; background: linear-gradient(135deg, #c9e0ff, #8ab9ff);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .poster-thumb img.cover-photo { width: 100%; height: 100%; object-fit: cover; }
     .poster-thumb img.fallback-team { width: 92%; object-fit: contain; }
     .poster-thumb img.fallback-whole { width: 65%; object-fit: contain; }
     .poster-info { padding: 8px 10px; font-size: 0.78rem; }
-    .poster-info strong { display: block; color: var(--sapphire-dark); margin-bottom: 2px; line-height: 1.3; }
+    .poster-info strong { display: block; color: var(--sapphire-dark); margin-bottom: 2px; }
     .poster-info span { color: var(--text-sub); }
 
-    /* ===== LIST / DETAIL / STATS CARDS ===== */
     .cards-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
     .record-card { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
     .record-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -367,7 +279,7 @@
 
     .rank-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.55); margin-bottom: 6px;
+      padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.58); margin-bottom: 6px;
       font-size: 0.88rem;
     }
     .rank-left { display: flex; align-items: center; gap: 8px; font-weight: 700; }
@@ -381,9 +293,18 @@
       padding-bottom: 10px; border-bottom: 1px solid rgba(0, 71, 171, 0.14); margin-bottom: 10px;
     }
     .order-item-row {
-      display: grid; grid-template-columns: 1.7fr 1fr 0.6fr 0.7fr 0.8fr;
-      gap: 6px; align-items: center; padding: 7px 10px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.52); margin-bottom: 6px; font-size: 0.84rem;
+      display: grid; grid-template-columns: auto 1.6fr 1fr 0.6fr 0.7fr 0.8fr;
+      gap: 8px; align-items: center; padding: 7px 10px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55); margin-bottom: 6px; font-size: 0.84rem;
+    }
+    .order-item-row.is-received {
+      opacity: 0.82;
+    }
+    .item-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--sapphire);
+      cursor: pointer;
     }
     .item-name-cell { display: flex; align-items: center; gap: 6px; font-weight: 600; }
     .item-icons { display: inline-flex; gap: 2px; flex-shrink: 0; }
@@ -411,7 +332,6 @@
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-head h2 { font-size: 1.18rem; color: var(--sapphire-dark); }
     .close-x { border: none; background: transparent; font-size: 1.4rem; cursor: pointer; color: var(--text-sub); }
-
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group.full { grid-column: 1 / -1; }
@@ -425,28 +345,22 @@
       gap: 5px; margin-bottom: 8px; align-items: center;
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-
-    .help-section { margin-bottom: 14px; font-size: 0.88rem; line-height: 1.65; }
-    .help-section h3 { font-size: 0.96rem; color: var(--sapphire-dark); margin-bottom: 6px; }
-    .help-section ul { padding-left: 18px; }
-
     .empty-state { text-align: center; padding: 34px 16px; color: var(--text-sub); }
 
-    /* Floating Mascot */
     .floating-helper {
       position: fixed; right: 14px; bottom: 12px; display: flex; align-items: flex-end; gap: 6px;
       z-index: 40; pointer-events: none;
     }
     .helper-bubble {
-      background: rgba(255, 255, 255, 0.9); padding: 6px 10px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92); padding: 6px 10px; border-radius: 12px;
       font-size: 0.74rem; font-weight: 700; color: var(--sapphire-dark);
       box-shadow: 0 4px 14px rgba(0, 46, 112, 0.14);
     }
-    .floating-helper img { width: 58px; height: 58px; object-fit: contain; }
+    .floating-helper img { width: 54px; height: 54px; object-fit: contain; }
 
     @media (max-width: 720px) {
       .form-grid { grid-template-columns: 1fr; }
-      .order-item-row { grid-template-columns: 1fr 1fr; }
+      .order-item-row { grid-template-columns: auto 1fr 1fr; }
       .editor-item-row { grid-template-columns: 1fr 1fr; }
     }
   </style>
@@ -461,7 +375,7 @@
         <img src="Logo.GIF" alt="SJ Logo" />
         <h1 id="coverTitle">我的追星紀錄</h1>
       </div>
-      <div class="cover-slogan" id="coverSubtitle">
+      <div class="cover-slogan">
         <div>우린 슈퍼주니 어! 예요💙</div>
         <div>우리는 엘~프예요! 💙</div>
       </div>
@@ -472,7 +386,6 @@
 
   <!-- ===== MAIN APP ===== -->
   <main id="mainApp" class="container hidden">
-    <!-- Top Header & Toolbar -->
     <header class="header-card glass">
       <div class="brand-row">
         <img src="Logo.GIF" alt="SJ Logo" />
@@ -480,80 +393,105 @@
       </div>
       <div class="brand-note">所有資料自動儲存於你的裝置，私密且免登入</div>
       <div class="toolbar">
-        <button class="btn btn-primary" onclick="openPrimaryModal()">＋ 新增紀錄</button>
+        <button class="btn btn-primary" id="addBtn" onclick="openPrimaryModal()">＋ 新增演唱會</button>
         <button class="btn" onclick="showCover()">📕 封面</button>
-        <button class="btn" onclick="openYearReview()">🎉 年度回顧</button>
         <button class="btn" onclick="openModal('helpModal')">❓ 使用說明</button>
         <button class="btn" onclick="openModal('backupModal')">💾 匯出 / 匯入</button>
         <button class="btn" onclick="openSettingsModal()">⚙️ 設定</button>
       </div>
     </header>
 
-    <!-- Stats Summary -->
-    <div class="stats-row">
-      <div class="stat-card glass">
-        <div class="stat-label">總觀看場數（已完成）</div>
-        <div class="stat-value" id="statWatched">0 場</div>
-      </div>
-      <div class="stat-card glass" id="totalSpendCard">
-        <div class="stat-label">
-          演唱會總花費
-          <button class="eye-btn" onclick="toggleSpendPrivacy('concert')" title="顯示/隱藏金額">👁</button>
-        </div>
-        <div class="stat-value" id="statConcertSpend">$****</div>
-      </div>
-      <div class="stat-card glass">
-        <div class="stat-label">
-          MD 周邊總花費（連運費）
-          <button class="eye-btn" onclick="toggleSpendPrivacy('md')" title="顯示/隱藏金額">👁</button>
-        </div>
-        <div class="stat-value" id="statMdSpend">$****</div>
-      </div>
-    </div>
-
-    <!-- Countdown Banner -->
-    <div class="countdown-card glass" id="countdownBanner">
-      <div class="countdown-left">
-        <img src="Kyuhyun_jump.GIF" id="countdownImg" alt="Countdown" />
-        <div>
-          <div style="font-size:0.78rem;font-weight:700;color:var(--text-sub);">⏳ 距離下一場</div>
-          <div class="countdown-title" id="countdownTitle">—</div>
-          <div class="countdown-date" id="countdownDate">—</div>
-        </div>
-      </div>
-      <div class="countdown-pill" id="countdownDays">仲有 0 日</div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <nav class="tabs-scroll">
-      <button class="tab-btn active" data-tab="posters" onclick="switchTab('posters')">🖼️ 海報牆</button>
-      <button class="tab-btn" data-tab="upcoming" onclick="switchTab('upcoming')">
-        <img src="Sjbomb_1.GIF" alt="Upcoming" /> 即將到來的行程 (<span id="upcomingCount">0</span>)
+    <!-- 2 MAIN TABS -->
+    <div class="main-tabs">
+      <button class="main-tab-btn active" id="mainTabConcerts" onclick="switchMainTab('concerts')">
+        <img src="Sjbomb_1.GIF" alt="Concerts" /> 演唱會
       </button>
-      <button class="tab-btn" data-tab="details" onclick="switchTab('details')">📝 紀錄明細</button>
-      <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">📊 統計排行</button>
-      <button class="tab-btn" data-tab="md" onclick="switchTab('md')">
-        <img src="Sjbomb_2.GIF" alt="MD" /> 周邊 / MD 紀錄
+      <button class="main-tab-btn" id="mainTabMd" onclick="switchMainTab('md')">
+        <img src="Sjbomb_2.GIF" alt="MD" /> 周邊 / MD
       </button>
-    </nav>
-
-    <!-- Concert Filters -->
-    <div class="filter-row" id="concertFilters">
-      <select class="filter-select" id="filterYear" onchange="renderAll()"><option value="ALL">全部年份</option></select>
-      <select class="filter-select" id="filterRegion" onchange="renderAll()"><option value="ALL">全部國家/地區</option></select>
-      <select class="filter-select" id="filterSort" onchange="renderAll()">
-        <option value="asc">由遠到近 (舊→新)</option>
-        <option value="desc">由近到遠 (新→舊)</option>
-      </select>
     </div>
 
-    <!-- Tab Panels -->
-    <section id="tab-posters"></section>
-    <section id="tab-upcoming" class="hidden"></section>
-    <section id="tab-details" class="hidden"></section>
-    <section id="tab-stats" class="hidden"></section>
-    <section id="tab-md" class="hidden">
-      <div class="filter-row glass" style="padding:10px 12px;">
+    <!-- ===== MAIN TAB 1: CONCERT ===== -->
+    <section id="section-concerts">
+      <div class="stats-row">
+        <div class="stat-card glass">
+          <div class="stat-label">總觀看場數（已完成）</div>
+          <div class="stat-value" id="statWatched">0 場</div>
+        </div>
+        <div class="stat-card glass" id="concertSpendCard">
+          <div class="stat-label">
+            演唱會總花費
+            <button class="eye-btn" onclick="togglePrivacy('concert')" title="顯示/隱藏金額">👁</button>
+          </div>
+          <div class="stat-value" id="statConcertSpend">HK$****</div>
+        </div>
+      </div>
+
+      <div class="countdown-card glass hidden" id="countdownBanner">
+        <div class="countdown-left">
+          <img src="Kyuhyun_jump.GIF" id="countdownImg" alt="Countdown" />
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-sub);">⏳ 距離下一場</div>
+            <div class="countdown-title" id="countdownTitle">—</div>
+            <div class="countdown-date" id="countdownDate">—</div>
+          </div>
+        </div>
+        <div class="countdown-pill" id="countdownDays">仲有 0 日</div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-ctab="posters" onclick="switchConcertSubTab('posters')">🖼️ 海報牆</button>
+        <button class="sub-tab-btn" data-ctab="upcoming" onclick="switchConcertSubTab('upcoming')">⏳ Upcoming (<span id="upcomingCount">0</span>)</button>
+        <button class="sub-tab-btn" data-ctab="details" onclick="switchConcertSubTab('details')">📝 紀錄明細</button>
+        <button class="sub-tab-btn" data-ctab="stats" onclick="switchConcertSubTab('stats')">📊 統計排行</button>
+        <button class="sub-tab-btn" data-ctab="review" onclick="switchConcertSubTab('review')">🎉 年度回顧</button>
+      </div>
+
+      <div class="filter-row" id="concertFilters">
+        <select class="filter-select" id="cFilterYear" onchange="renderConcerts()"><option value="ALL">全部年份</option></select>
+        <select class="filter-select" id="cFilterRegion" onchange="renderConcerts()"><option value="ALL">全部國家/地區</option></select>
+        <select class="filter-select" id="cFilterSort" onchange="renderConcerts()">
+          <option value="desc">由近到遠 (新→舊)</option>
+          <option value="asc">由遠到近 (舊→新)</option>
+        </select>
+      </div>
+
+      <div id="cPanel-posters"></div>
+      <div id="cPanel-upcoming" class="hidden"></div>
+      <div id="cPanel-details" class="hidden"></div>
+      <div id="cPanel-stats" class="hidden"></div>
+      <div id="cPanel-review" class="hidden"></div>
+    </section>
+
+    <!-- ===== MAIN TAB 2: MD ===== -->
+    <section id="section-md" class="hidden">
+      <div class="stats-row">
+        <div class="stat-card glass">
+          <div class="stat-label">已收貨件數</div>
+          <div class="stat-value" id="statMdReceived">0 件</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-label">待收貨件數</div>
+          <div class="stat-value" id="statMdPending">0 件</div>
+        </div>
+        <div class="stat-card glass" id="mdSpendCard">
+          <div class="stat-label">
+            MD 總花費（連運費）
+            <button class="eye-btn" onclick="togglePrivacy('md')" title="顯示/隱藏金額">👁</button>
+          </div>
+          <div class="stat-value" id="statMdSpend">HK$****</div>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-mtab="all" onclick="switchMdSubTab('all')">🛍️ 全部訂單</button>
+        <button class="sub-tab-btn" data-mtab="received" onclick="switchMdSubTab('received')">✅ 已收貨</button>
+        <button class="sub-tab-btn" data-mtab="pending" onclick="switchMdSubTab('pending')">⏳ 待收貨</button>
+        <button class="sub-tab-btn" data-mtab="stats" onclick="switchMdSubTab('stats')">📊 統計排行</button>
+        <button class="sub-tab-btn" data-mtab="review" onclick="switchMdSubTab('review')">🎉 年度回顧</button>
+      </div>
+
+      <div class="filter-row glass" id="mdFilters" style="padding:10px 12px;">
         <div id="mdMemberChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
         <select class="filter-select" id="mdCatFilter" onchange="renderMd()" style="margin-left:auto;">
           <option value="ALL">全部分類</option>
@@ -565,18 +503,19 @@
           <option value="其他">其他</option>
         </select>
       </div>
-      <div class="orders-list" id="ordersList"></div>
+
+      <div id="mPanel-list" class="orders-list"></div>
+      <div id="mPanel-stats" class="hidden"></div>
+      <div id="mPanel-review" class="hidden"></div>
     </section>
   </main>
 
-  <!-- Floating Mascot -->
-  <div class="floating-helper" id="floatingHelper">
+  <div class="floating-helper">
     <div class="helper-bubble">今日有記低追星紀錄嗎？💙</div>
     <img src="Kyuhyun_whole.GIF" alt="Helper" />
   </div>
 
   <!-- ===== MODALS ===== -->
-  <!-- 1. Concert Record Modal -->
   <div class="modal-backdrop" id="concertModal">
     <div class="modal">
       <div class="modal-head">
@@ -588,14 +527,14 @@
         <div class="form-grid">
           <div class="form-group full">
             <label>活動 / 演唱會名稱 *</label>
-            <input type="text" id="cTitle" required placeholder="例如：KYUHYUN ASIA TOUR 'CONTINUE'" />
+            <input type="text" id="cTitle" required placeholder="例如：SUPER SHOW 10" />
           </div>
           <div class="form-group">
             <label>演出單位 / 成員</label>
             <select id="cUnit"></select>
           </div>
           <div class="form-group">
-            <label>日期 *（大於今日自動列入「即將到來的行程」）</label>
+            <label>日期 *（大於今日自動列入 Upcoming）</label>
             <input type="date" id="cDate" required />
           </div>
           <div class="form-group">
@@ -608,7 +547,7 @@
           </div>
           <div class="form-group">
             <label>座位</label>
-            <input type="text" id="cSeat" placeholder="例如：BLOCK A 5排" />
+            <input type="text" id="cSeat" placeholder="例如：VIP B區" />
           </div>
           <div class="form-group">
             <label>票價 (<span class="curLabel">HK$</span>)</label>
@@ -631,7 +570,6 @@
     </div>
   </div>
 
-  <!-- 2. MD Order Modal -->
   <div class="modal-backdrop" id="orderModal">
     <div class="modal">
       <div class="modal-head">
@@ -677,28 +615,18 @@
     </div>
   </div>
 
-  <!-- 3. Help Modal -->
   <div class="modal-backdrop" id="helpModal">
     <div class="modal">
       <div class="modal-head">
-        <h2>❓ 使用說明 &amp; 設定指南</h2>
+        <h2>❓ 使用說明</h2>
         <button class="close-x" onclick="closeModal('helpModal')">×</button>
       </div>
-      <div class="help-section">
-        <h3>⏳ 即將到來的行程 &amp; 統計範圍</h3>
-        <ul>
-          <li>日期大於今日嘅演唱會會自動列入「即將到來的行程」分頁並顯示倒數日數。</li>
-          <li>當有待開騷場次時，主畫面統計卡下面會自動顯示倒數橫幅（冇待開騷場次時會自動隱藏）；亦可喺「⚙️ 設定」開關呢個功能。</li>
-          <li>頂部嘅 總觀看場數、總花費 只計算已完成（日期 ≤ 今日）嘅場次。</li>
-        </ul>
-      </div>
-      <div class="help-section">
-        <h3>🙈 總花費私隱保護（銀行 App 模式）</h3>
-        <p>每次打開網頁，總花費會自動以 <strong>****</strong> 遮住，撳右邊 👁 眼仔掣 先會顯示實際銀碼；亦可以喺「⚙️ 設定」取消顯示成格總花費。</p>
-      </div>
-      <div class="help-section">
-        <h3>💾 備份與轉機</h3>
-        <p>所有紀錄、相片同設定都只儲於你部裝置嘅瀏覽器入面。建議定期撳「💾 匯出 / 匯入」下載 <code>.json</code> 備份檔。</p>
+      <div style="font-size:0.88rem;line-height:1.7;">
+        <p><strong>1. 兩個大 Tab：</strong>上方可隨時切換「<strong>演唱會</strong>」同「<strong>周邊 / MD</strong>」，每個 Tab 入面都有獨立嘅統計排行同年度回顧。</p>
+        <p><strong>2. MD 一鍵收貨：</strong>每個細項前面都有個剔選格，剔選即自動轉為「<strong>已收到</strong>」，取消即返去「<strong>待收貨</strong>」。</p>
+        <p><strong>3. 自動分類 Upcoming：</strong>演唱會日期大於今日就會自動放入「Upcoming」並顯示倒數橫幅。</p>
+        <p><strong>4. 總花費私隱保護：</strong>預設以 <code>****</code> 遮住，撳眼仔掣先顯示銀碼。</p>
+        <p><strong>5. 備份與轉機：</strong>資料只儲於你部裝置瀏覽器入面，建議定期撳「💾 匯出 / 匯入」下載 <code>.json</code> 備份。</p>
       </div>
       <div class="modal-actions">
         <button class="btn btn-primary" onclick="closeModal('helpModal')">明啦！關閉</button>
@@ -706,7 +634,6 @@
     </div>
   </div>
 
-  <!-- 4. Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="modal-head">
@@ -720,7 +647,7 @@
         </div>
         <div class="form-group full">
           <label>App / 瀏覽器分頁名稱（留空則跟隨書名）</label>
-          <input type="text" id="sTabTitle" placeholder="留空則跟隨書名" />
+          <input type="text" id="sTabTitle" />
         </div>
         <div class="form-group">
           <label>預設貨幣</label>
@@ -734,30 +661,30 @@
         </div>
         <div class="form-group">
           <label>YouTube 背景歌連結（選填）</label>
-          <input type="url" id="sYtUrl" placeholder="https://www.youtube.com/watch?v=..." />
+          <input type="url" id="sYtUrl" />
         </div>
         <div class="form-group full">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input type="checkbox" id="sShowSpendCard" /> 喺主畫面保持顯示「總花費」卡片
+            <input type="checkbox" id="sShowSpendCard" /> 喺主畫面顯示「總花費」卡片
           </label>
         </div>
         <div class="form-group full">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input type="checkbox" id="sShowCountdown" /> 有即將到來的行程時顯示倒數橫幅
+            <input type="checkbox" id="sShowCountdown" /> 有 Upcoming 行程時顯示倒數橫幅
           </label>
         </div>
         <div class="form-group full">
-          <label>卡片透明度（越低背景越出）：<span id="sOpacityVal">35</span>%</label>
-          <input type="range" id="sOpacity" min="10" max="95" value="35" oninput="document.getElementById('sOpacityVal').textContent=this.value" />
+          <label>卡片透明度：<span id="sOpacityVal">42</span>%</label>
+          <input type="range" id="sOpacity" min="10" max="95" value="42" oninput="document.getElementById('sOpacityVal').textContent=this.value" />
         </div>
         <div class="form-group full">
-          <label>磨砂模糊度（0 = 無磨砂）：<span id="sBlurVal">10</span>px</label>
+          <label>磨砂模糊度：<span id="sBlurVal">10</span>px</label>
           <input type="range" id="sBlur" min="0" max="24" value="10" oninput="document.getElementById('sBlurVal').textContent=this.value" />
         </div>
         <div class="form-group full">
-          <label>上傳自訂主畫面背景圖片（自動儲於本機）</label>
+          <label>上傳主畫面自訂背景</label>
           <input type="file" id="sBgFile" accept="image/*" />
-          <button type="button" class="btn btn-danger" style="margin-top:6px;width:fit-content;" onclick="clearCustomBg()">清除自訂主畫面背景</button>
+          <button type="button" class="btn btn-danger" style="margin-top:6px;width:fit-content;" onclick="clearCustomBg()">清除主畫面背景</button>
         </div>
         <div class="form-group full">
           <label>封面專屬背景</label>
@@ -768,7 +695,7 @@
             <option value="custom">自訂上傳封面圖</option>
           </select>
           <input type="file" id="sCoverBgFile" accept="image/*" style="margin-top:6px;" />
-          <button type="button" class="btn btn-danger" style="margin-top:6px;width:fit-content;" onclick="clearCoverBg()">清除自訂封面圖</button>
+          <button type="button" class="btn btn-danger" style="margin-top:6px;width:fit-content;" onclick="clearCoverBg()">清除封面圖</button>
         </div>
       </div>
       <div class="modal-actions">
@@ -778,14 +705,12 @@
     </div>
   </div>
 
-  <!-- 5. Backup Modal -->
   <div class="modal-backdrop" id="backupModal">
     <div class="modal">
       <div class="modal-head">
         <h2>💾 匯出 / 匯入備份</h2>
         <button class="close-x" onclick="closeModal('backupModal')">×</button>
       </div>
-      <p style="font-size:0.88rem;line-height:1.6;margin-bottom:14px;">建議定期匯出 <code>.json</code> 備份檔，轉機或清除瀏覽器快取後都可以一鍵還原所有紀錄同設定。</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="exportData()">⬇ 下載 .json 備份檔</button>
         <label class="btn" style="cursor:pointer;">
@@ -796,22 +721,7 @@
     </div>
   </div>
 
-  <!-- 6. Year Review Modal -->
-  <div class="modal-backdrop" id="yearReviewModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>🎉 年度回顧</h2>
-        <button class="close-x" onclick="closeModal('yearReviewModal')">×</button>
-      </div>
-      <div id="yearReviewContent" style="font-size:0.9rem;line-height:1.7;"></div>
-      <div class="modal-actions">
-        <button class="btn btn-primary" onclick="closeModal('yearReviewModal')">關閉</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // ========= 成員與小分隊規則（嚴格配合大寫副檔名 .GIF / .PNG） =========
     const MEMBERS = [
       { id: 'Leeteuk', name: '利特', head: 'Leeteuk_head.GIF', whole: 'Leeteuk_whole.GIF', jump: 'Leeteuk_jump.GIF' },
       { id: 'Heechul', name: '希澈', head: 'Heechul_head.GIF', whole: 'Heechul_whole.GIF', jump: 'Heechul_jump.GIF' },
@@ -839,8 +749,10 @@
 
     const CATEGORIES = ['手燈', '公仔/娃', '小卡/紙類', '服飾/袋', '專輯', '其他'];
 
-    const STORAGE_KEY = 'sj_concert_diary_v3';
-    let currentTab = 'posters';
+    const STORAGE_KEY = 'sj_concert_diary_clean_v1';
+    let mainTab = 'concerts';
+    let concertSubTab = 'posters';
+    let mdSubTab = 'all';
     let mdMemberFilter = 'ALL';
     let hideConcertSpend = true;
     let hideMdSpend = true;
@@ -856,53 +768,14 @@
           ytUrl: '',
           showSpendCard: true,
           showCountdown: true,
-          opacity: 35,
+          opacity: 42,
           blur: 10,
           customBg: '',
           coverBgMode: 'same',
           customCoverBg: ''
         },
-        concerts: [
-          {
-            id: 'c1',
-            title: "Kyuhyun - KYUHYUN ASIA TOUR 'CONTINUE' IN HONG KONG",
-            unit: 'Kyuhyun',
-            date: '2027-02-13',
-            region: '香港',
-            venue: '香港亞洲國際博覽館',
-            seat: 'VIP A區',
-            price: 1680,
-            poster: '',
-            notes: '期待見面 💙'
-          },
-          {
-            id: 'c2',
-            title: 'SUPER SHOW 10 - 首爾場',
-            unit: 'SJ',
-            date: '2026-08-22',
-            region: '首爾',
-            venue: 'KSPO DOME',
-            seat: 'Floor B',
-            price: 1580,
-            poster: '',
-            notes: '20 週年藍海超震撼！'
-          }
-        ],
-        orders: [
-          {
-            id: 'o1',
-            title: 'Weverse 20 週年周邊單',
-            date: '2026-12-15',
-            channel: 'Weverse Shop',
-            shipping: 60,
-            notes: '',
-            items: [
-              { name: '20週年公仔', unit: 'Kyuhyun', category: '公仔/娃', price: 240, qty: 1, status: '預購中' },
-              { name: '自拍小卡組', unit: 'SJ-D&E', category: '小卡/紙類', price: 90, qty: 1, status: '已收到' },
-              { name: 'Super Bong 手燈', unit: 'SJ', category: '手燈', price: 320, qty: 1, status: '已收到' }
-            ]
-          }
-        ]
+        concerts: [],
+        orders: []
       };
     }
 
@@ -922,19 +795,15 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        alert('瀏覽器儲存空間不足（可能圖片太大），請嘗試壓縮圖片或匯出備份。');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch { alert('瀏覽器儲存空間不足，請壓縮圖片或匯出備份。'); }
     }
 
-    // ========= Helper Functions =========
     const todayStr = () => new Date().toISOString().slice(0, 10);
-    const isUpcoming = (dateStr) => Boolean(dateStr && dateStr > todayStr());
+    const isUpcoming = (d) => Boolean(d && d > todayStr());
     const getMember = (id) => MEMBERS.find(m => m.id === id);
     const unitLabel = (id) => SUBUNITS[id]?.label || getMember(id)?.name || id;
-    const unitIncludes = (unitId, memberId) => unitId === memberId || Boolean(SUBUNITS[unitId]?.members.includes(memberId));
+    const unitIncludes = (u, m) => u === m || Boolean(SUBUNITS[u]?.members.includes(m));
     const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     function formatMoney(num, hidden) {
@@ -944,15 +813,10 @@
     }
 
     function renderUnitIcons(unitId) {
-      if (unitId === 'SJ') return `<img src="Logo.GIF" alt="SJ" title="SJ 團體" />`;
-      if (SUBUNITS[unitId]) {
-        return SUBUNITS[unitId].members.map(mid => {
-          const m = getMember(mid);
-          return m ? `<img src="${m.head}" alt="${m.name}" title="${m.name}" />` : '';
-        }).join('');
-      }
+      if (unitId === 'SJ') return `<img src="Logo.GIF" alt="SJ" />`;
+      if (SUBUNITS[unitId]) return SUBUNITS[unitId].members.map(mid => `<img src="${getMember(mid).head}" alt="${mid}" />`).join('');
       const m = getMember(unitId);
-      return m ? `<img src="${m.head}" alt="${m.name}" title="${m.name}" />` : '';
+      return m ? `<img src="${m.head}" alt="${m.name}" />` : '';
     }
 
     function applySettings() {
@@ -963,9 +827,9 @@
       document.getElementById('appTitle').textContent = s.title || '我的追星紀錄';
       document.title = s.tabTitle || s.title || 'SUPER JUNIOR 追星紀錄';
       document.querySelectorAll('.curLabel').forEach(el => el.textContent = s.currency || 'HK$');
-      document.getElementById('totalSpendCard').classList.toggle('hidden', !s.showSpendCard);
+      document.getElementById('concertSpendCard').classList.toggle('hidden', !s.showSpendCard);
+      document.getElementById('mdSpendCard').classList.toggle('hidden', !s.showSpendCard);
 
-      // Main background
       if (s.customBg) {
         document.body.style.backgroundImage = `url(${s.customBg})`;
         document.body.classList.add('has-custom-bg');
@@ -974,7 +838,6 @@
         document.body.classList.remove('has-custom-bg');
       }
 
-      // Cover background
       const coverEl = document.getElementById('coverScreen');
       if (s.coverBgMode === 'team') {
         coverEl.style.backgroundImage = "url('Team.PNG')";
@@ -1000,222 +863,193 @@
     function showCover() {
       document.getElementById('mainApp').classList.add('hidden');
       document.getElementById('coverScreen').classList.remove('hidden');
-      updateCoverCount();
+      document.getElementById('coverCount').textContent = `已完成 ${state.concerts.filter(c => !isUpcoming(c.date)).length} 場回憶`;
     }
 
-    function updateCoverCount() {
-      const done = state.concerts.filter(c => !isUpcoming(c.date)).length;
-      document.getElementById('coverCount').textContent = `已完成 ${done} 場回憶`;
+    function switchMainTab(tab) {
+      mainTab = tab;
+      document.getElementById('mainTabConcerts').classList.toggle('active', tab === 'concerts');
+      document.getElementById('mainTabMd').classList.toggle('active', tab === 'md');
+      document.getElementById('section-concerts').classList.toggle('hidden', tab !== 'concerts');
+      document.getElementById('section-md').classList.toggle('hidden', tab !== 'md');
+      document.getElementById('addBtn').textContent = tab === 'concerts' ? '＋ 新增演唱會' : '＋ 新增 MD 訂單';
     }
 
-    function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      ['posters', 'upcoming', 'details', 'stats', 'md'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+    function switchConcertSubTab(sub) {
+      concertSubTab = sub;
+      document.querySelectorAll('[data-ctab]').forEach(b => b.classList.toggle('active', b.dataset.ctab === sub));
+      ['posters', 'upcoming', 'details', 'stats', 'review'].forEach(p => {
+        document.getElementById(`cPanel-${p}`).classList.toggle('hidden', p !== sub);
       });
-      document.getElementById('concertFilters').classList.toggle('hidden', tab === 'stats' || tab === 'md');
+      document.getElementById('concertFilters').classList.toggle('hidden', sub === 'stats' || sub === 'review');
+    }
+
+    function switchMdSubTab(sub) {
+      mdSubTab = sub;
+      document.querySelectorAll('[data-mtab]').forEach(b => b.classList.toggle('active', b.dataset.mtab === sub));
+      const isList = (sub === 'all' || sub === 'received' || sub === 'pending');
+      document.getElementById('mdFilters').classList.toggle('hidden', !isList);
+      document.getElementById('mPanel-list').classList.toggle('hidden', !isList);
+      document.getElementById('mPanel-stats').classList.toggle('hidden', sub !== 'stats');
+      document.getElementById('mPanel-review').classList.toggle('hidden', sub !== 'review');
+      renderMd();
     }
 
     function openPrimaryModal() {
-      if (currentTab === 'md') openOrderModal();
-      else openConcertModal();
+      if (mainTab === 'concerts') openConcertModal();
+      else openOrderModal();
     }
 
-    function toggleSpendPrivacy(type) {
+    function togglePrivacy(type) {
       if (type === 'concert') hideConcertSpend = !hideConcertSpend;
       else hideMdSpend = !hideMdSpend;
-      renderStats();
-      if (currentTab === 'details' || currentTab === 'upcoming') renderDetails();
-      if (currentTab === 'md') renderMd();
+      renderAll();
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // ========= Rendering =========
     function renderAll() {
       applySettings();
-      updateCoverCount();
-      renderStats();
-      renderCountdown();
-      populateConcertFilters();
-      renderPosters();
-      renderDetails();
-      renderStatsTab();
+      document.getElementById('coverCount').textContent = `已完成 ${state.concerts.filter(c => !isUpcoming(c.date)).length} 場回憶`;
+      renderConcerts();
       renderMd();
     }
 
-    function renderStats() {
+    // ===== RENDER CONCERTS =====
+    function renderConcerts() {
       const doneList = state.concerts.filter(c => !isUpcoming(c.date));
-      const upcomingList = state.concerts.filter(c => isUpcoming(c.date));
-      const concertTotal = doneList.reduce((s, c) => s + Number(c.price || 0), 0);
-      const mdTotal = state.orders.reduce((s, o) => {
-        const sub = (o.items || []).reduce((ss, it) => ss + Number(it.price || 0) * Number(it.qty || 1), 0);
-        return s + sub + Number(o.shipping || 0);
-      }, 0);
+      const upList = state.concerts.filter(c => isUpcoming(c.date));
+      const totalSpend = doneList.reduce((s, c) => s + Number(c.price || 0), 0);
 
       document.getElementById('statWatched').textContent = `${doneList.length} 場`;
-      document.getElementById('upcomingCount').textContent = upcomingList.length;
-      document.getElementById('statConcertSpend').textContent = formatMoney(concertTotal, hideConcertSpend);
-      document.getElementById('statMdSpend').textContent = formatMoney(mdTotal, hideMdSpend);
-    }
+      document.getElementById('upcomingCount').textContent = upList.length;
+      document.getElementById('statConcertSpend').textContent = formatMoney(totalSpend, hideConcertSpend);
 
-    function renderCountdown() {
       const banner = document.getElementById('countdownBanner');
-      if (!state.settings.showCountdown) {
+      if (!state.settings.showCountdown || !upList.length) {
         banner.classList.add('hidden');
-        return;
+      } else {
+        const today = new Date(); today.setHours(0,0,0,0);
+        const next = upList
+          .map(c => ({ ...c, diff: Math.ceil((new Date(c.date + 'T00:00:00') - today) / 86400000) }))
+          .sort((a, b) => a.diff - b.diff)[0];
+        banner.classList.remove('hidden');
+        document.getElementById('countdownTitle').textContent = next.title;
+        document.getElementById('countdownDate').textContent = next.date;
+        document.getElementById('countdownDays').textContent = `仲有 ${next.diff} 日`;
+        document.getElementById('countdownImg').src = getMember(next.unit)?.jump || 'Kyuhyun_jump.GIF';
       }
-      const today = new Date(); today.setHours(0,0,0,0);
-      const next = state.concerts
-        .filter(c => isUpcoming(c.date))
-        .map(c => ({ ...c, diff: Math.ceil((new Date(c.date + 'T00:00:00') - today) / 86400000) }))
-        .sort((a, b) => a.diff - b.diff)[0];
-      if (!next) {
-        banner.classList.add('hidden');
-        return;
-      }
-      banner.classList.remove('hidden');
-      document.getElementById('countdownTitle').textContent = next.title;
-      document.getElementById('countdownDate').textContent = next.date;
-      document.getElementById('countdownDays').textContent = `仲有 ${next.diff} 日`;
-      document.getElementById('countdownImg').src = getMember(next.unit)?.jump || 'Kyuhyun_jump.GIF';
-    }
 
-    function populateConcertFilters() {
-      const ySel = document.getElementById('filterYear');
-      const rSel = document.getElementById('filterRegion');
-      const curY = ySel.value || 'ALL';
-      const curR = rSel.value || 'ALL';
+      const ySel = document.getElementById('cFilterYear');
+      const rSel = document.getElementById('cFilterRegion');
+      const curY = ySel.value || 'ALL', curR = rSel.value || 'ALL';
       const years = [...new Set(state.concerts.map(c => (c.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
       const regions = [...new Set(state.concerts.map(c => c.region).filter(Boolean))].sort();
       ySel.innerHTML = `<option value="ALL">全部年份</option>` + years.map(y => `<option value="${y}">${y} 年</option>`).join('');
       rSel.innerHTML = `<option value="ALL">全部國家/地區</option>` + regions.map(r => `<option value="${r}">${escapeHtml(r)}</option>`).join('');
       ySel.value = years.includes(curY) ? curY : 'ALL';
       rSel.value = regions.includes(curR) ? curR : 'ALL';
-    }
 
-    function getFilteredConcerts(onlyUpcoming) {
-      const y = document.getElementById('filterYear').value;
-      const r = document.getElementById('filterRegion').value;
-      const sortDir = document.getElementById('filterSort').value;
-      return state.concerts
-        .filter(c => onlyUpcoming ? isUpcoming(c.date) : !isUpcoming(c.date))
-        .filter(c => y === 'ALL' || (c.date || '').startsWith(y))
-        .filter(c => r === 'ALL' || c.region === r)
+      const yF = ySel.value, rF = rSel.value, sortDir = document.getElementById('cFilterSort').value;
+      const filterFn = (list) => list
+        .filter(c => yF === 'ALL' || (c.date || '').startsWith(yF))
+        .filter(c => rF === 'ALL' || c.region === rF)
         .sort((a, b) => sortDir === 'asc' ? (a.date || '').localeCompare(b.date || '') : (b.date || '').localeCompare(a.date || ''));
-    }
 
-    function renderPosters() {
-      const list = getFilteredConcerts(false);
-      const wrap = document.getElementById('tab-posters');
-      if (!list.length) {
-        wrap.innerHTML = `<div class="empty-state glass">暫未有已完成嘅演唱會海報紀錄 💙</div>`;
-        return;
+      const pList = filterFn(doneList);
+      const pEl = document.getElementById('cPanel-posters');
+      if (!pList.length) {
+        pEl.innerHTML = `<div class="empty-state glass">暫未有演唱會海報紀錄，撳右上角「＋ 新增演唱會」開始記低 💙</div>`;
+      } else {
+        const byYear = {};
+        pList.forEach(c => (byYear[(c.date || '未知').slice(0, 4)] ||= []).push(c));
+        pEl.innerHTML = Object.entries(byYear).sort((a, b) => b[0].localeCompare(a[0])).map(([y, arr]) => `
+          <div class="year-heading">${y} 年（${arr.length} 場）</div>
+          <div class="poster-grid">${arr.map(c => {
+            const img = c.poster ? `<img src="${c.poster}" class="cover-photo" />`
+              : c.unit === 'SJ' ? `<img src="Team.PNG" class="fallback-team" />`
+              : `<img src="${getMember(c.unit)?.whole || 'Logo.GIF'}" class="fallback-whole" />`;
+            return `<div class="poster-card" onclick="openConcertModal('${c.id}')">
+              <div class="poster-thumb">${img}</div>
+              <div class="poster-info"><strong>${escapeHtml(c.title)}</strong><span>${escapeHtml(c.date)} · ${escapeHtml(c.region || '—')}</span></div>
+            </div>`;
+          }).join('')}</div>
+        `).join('');
       }
-      const byYear = {};
-      list.forEach(c => {
-        const y = (c.date || '未知').slice(0, 4);
-        (byYear[y] ||= []).push(c);
-      });
-      wrap.innerHTML = Object.entries(byYear).sort((a, b) => b[0].localeCompare(a[0])).map(([y, items]) => `
-        <div class="year-heading">${y} 年（${items.length} 場）</div>
-        <div class="poster-grid">
-          ${items.map(c => {
-            const thumb = c.poster
-              ? `<img src="${c.poster}" class="cover-photo" alt="${escapeHtml(c.title)}" />`
-              : c.unit === 'SJ'
-                ? `<img src="Team.PNG" class="fallback-team" alt="SJ" />`
-                : `<img src="${getMember(c.unit)?.whole || 'Logo.GIF'}" class="fallback-whole" alt="${escapeHtml(unitLabel(c.unit))}" />`;
-            return `
-              <div class="poster-card" onclick="openConcertModal('${c.id}')">
-                <div class="poster-thumb">${thumb}</div>
-                <div class="poster-info">
-                  <strong>${escapeHtml(c.title)}</strong>
-                  <span>${escapeHtml(c.date)} · ${escapeHtml(c.region || '—')}</span>
+
+      const renderCards = (list) => !list.length
+        ? `<div class="empty-state glass">暫無紀錄 💙</div>`
+        : `<div class="cards-list">` + list.map(c => {
+            const visual = c.unit === 'SJ' ? `<img src="Team.PNG" class="team-img" />`
+              : SUBUNITS[c.unit] ? SUBUNITS[c.unit].members.map(mid => `<img src="${getMember(mid).head}" class="head-img" />`).join('')
+              : `<img src="${getMember(c.unit)?.whole || 'Logo.GIF'}" class="whole-img" />`;
+            const up = isUpcoming(c.date);
+            return `<div class="record-card glass">
+              <div class="record-top">
+                <div>
+                  <div class="record-title">${escapeHtml(c.title)}</div>
+                  <div class="record-meta">📅 ${escapeHtml(c.date)} ｜ 📍 ${escapeHtml(c.region || '—')} ${escapeHtml(c.venue || '')}<br/>💺 ${escapeHtml(c.seat || '未填座位')} ｜ 票價：${formatMoney(c.price, hideConcertSpend)}</div>
+                </div>
+                <span class="badge ${up ? 'badge-warn' : 'badge-ok'}">${up ? 'Upcoming' : '已完成'}</span>
+              </div>
+              ${c.notes ? `<div style="font-size:0.84rem;">${escapeHtml(c.notes)}</div>` : ''}
+              <div class="record-visual">${visual}</div>
+              <div class="card-footer">
+                <span style="font-size:0.8rem;font-weight:700;color:var(--text-sub);">${escapeHtml(unitLabel(c.unit))}</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn" onclick="openConcertModal('${c.id}')">編輯</button>
+                  <button class="btn btn-danger" onclick="deleteConcert('${c.id}')">刪除</button>
                 </div>
               </div>
-            `;
-          }).join('')}
-        </div>
-      `).join('');
+            </div>`;
+          }).join('') + `</div>`;
+
+      document.getElementById('cPanel-upcoming').innerHTML = renderCards(filterFn(upList));
+      document.getElementById('cPanel-details').innerHTML = renderCards(filterFn(doneList));
+
+      const uCounts = {};
+      doneList.forEach(c => uCounts[c.unit] = (uCounts[c.unit] || 0) + 1);
+      const rCounts = {};
+      doneList.forEach(c => { if (c.region) rCounts[c.region] = (rCounts[c.region] || 0) + 1; });
+      const rankHtml = (obj, unit, withIcon) => Object.entries(obj).sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `<div class="rank-row"><div class="rank-left">${withIcon ? renderUnitIcons(k) : '📍'} <span>${escapeHtml(withIcon ? unitLabel(k) : k)}</span></div><strong>${v} ${unit}</strong></div>`).join('')
+        || `<div style="font-size:0.84rem;color:var(--text-sub);">暫無數據</div>`;
+      document.getElementById('cPanel-stats').innerHTML = `<div class="cards-list">
+        <div class="record-card glass"><h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🎤 演出單位排行</h3>${rankHtml(uCounts, '場', true)}</div>
+        <div class="record-card glass"><h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🗺️ 地區排行</h3>${rankHtml(rCounts, '場', false)}</div>
+      </div>`;
+
+      const byYr = {};
+      doneList.forEach(c => { const y = (c.date || '未知').slice(0, 4); (byYr[y] ||= []).push(c); });
+      document.getElementById('cPanel-review').innerHTML = Object.keys(byYr).length
+        ? Object.entries(byYr).sort((a, b) => b[0].localeCompare(a[0])).map(([y, arr]) => {
+            const sp = arr.reduce((s, c) => s + Number(c.price || 0), 0);
+            const locs = [...new Set(arr.map(c => c.region).filter(Boolean))].join('、') || '—';
+            return `<div class="record-card glass" style="margin-bottom:10px;">
+              <h3 style="color:var(--sapphire-dark);">🎉 ${y} 年演唱會回顧</h3>
+              <p style="font-size:0.9rem;">共完成觀看：<strong>${arr.length} 場</strong> ｜ 去過地區：<strong>${escapeHtml(locs)}</strong> ｜ 總花費：<strong>${formatMoney(sp, hideConcertSpend)}</strong></p>
+            </div>`;
+          }).join('')
+        : `<div class="empty-state glass">完成咗場次就會自動產生年度回顧 🎉</div>`;
     }
 
-    function renderConcertCards(list) {
-      if (!list.length) return `<div class="empty-state glass">暫無紀錄 💙</div>`;
-      return `<div class="cards-list">` + list.map(c => {
-        const visual = c.unit === 'SJ'
-          ? `<img src="Team.PNG" class="team-img" alt="SJ" />`
-          : SUBUNITS[c.unit]
-            ? SUBUNITS[c.unit].members.map(mid => `<img src="${getMember(mid).head}" class="head-img" alt="${mid}" />`).join('')
-            : `<img src="${getMember(c.unit)?.whole || 'Logo.GIF'}" class="whole-img" alt="${c.unit}" />`;
-        const up = isUpcoming(c.date);
-        return `
-          <div class="record-card glass">
-            <div class="record-top">
-              <div>
-                <div class="record-title">${escapeHtml(c.title)}</div>
-                <div class="record-meta">
-                  📅 ${escapeHtml(c.date)} ｜ 📍 ${escapeHtml(c.region || '—')} ${escapeHtml(c.venue || '')}<br/>
-                  💺 ${escapeHtml(c.seat || '未填座位')} ｜ 票價：${formatMoney(c.price, hideConcertSpend)}
-                </div>
-              </div>
-              <span class="badge ${up ? 'badge-warn' : 'badge-ok'}">${up ? '即將到來' : '已完成'}</span>
-            </div>
-            ${c.notes ? `<div style="font-size:0.84rem;">${escapeHtml(c.notes)}</div>` : ''}
-            <div class="record-visual">${visual}</div>
-            <div class="card-footer">
-              <span style="font-size:0.8rem;font-weight:700;color:var(--text-sub);">${escapeHtml(unitLabel(c.unit))}</span>
-              <div style="display:flex;gap:6px;">
-                <button class="btn" onclick="openConcertModal('${c.id}')">編輯</button>
-                <button class="btn btn-danger" onclick="deleteConcert('${c.id}')">刪除</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('') + `</div>`;
-    }
-
-    function renderDetails() {
-      document.getElementById('tab-upcoming').innerHTML = renderConcertCards(getFilteredConcerts(true));
-      document.getElementById('tab-details').innerHTML = renderConcertCards(getFilteredConcerts(false));
-    }
-
-    function renderStatsTab() {
-      const done = state.concerts.filter(c => !isUpcoming(c.date));
-      const counts = {};
-      done.forEach(c => { counts[c.unit] = (counts[c.unit] || 0) + 1; });
-      const mdCounts = {};
-      state.orders.forEach(o => (o.items || []).forEach(it => {
-        const q = Number(it.qty || 1);
-        mdCounts[it.unit] = (mdCounts[it.unit] || 0) + q;
-      }));
-
-      const buildRank = (obj, unit) => Object.entries(obj)
-        .sort((a, b) => b[1] - a[1])
-        .map(([k, v]) => `
-          <div class="rank-row">
-            <div class="rank-left">${renderUnitIcons(k)} <span>${escapeHtml(unitLabel(k))}</span></div>
-            <strong>${v} ${unit}</strong>
-          </div>
-        `).join('') || `<div style="font-size:0.84rem;color:var(--text-sub);">暫無數據</div>`;
-
-      document.getElementById('tab-stats').innerHTML = `
-        <div class="cards-list">
-          <div class="record-card glass">
-            <h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🎤 演唱會演出單位排行</h3>
-            ${buildRank(counts, '場')}
-          </div>
-          <div class="record-card glass">
-            <h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🛍️ MD 周邊入手排行</h3>
-            ${buildRank(mdCounts, '件')}
-          </div>
-        </div>
-      `;
-    }
-
+    // ===== RENDER MD =====
     function renderMd() {
+      let received = 0, pending = 0, totalSpend = 0;
+      state.orders.forEach(o => {
+        totalSpend += Number(o.shipping || 0);
+        (o.items || []).forEach(it => {
+          const q = Number(it.qty || 1);
+          totalSpend += Number(it.price || 0) * q;
+          if (it.status === '已收到') received += q; else pending += q;
+        });
+      });
+
+      document.getElementById('statMdReceived').textContent = `${received} 件`;
+      document.getElementById('statMdPending').textContent = `${pending} 件`;
+      document.getElementById('statMdSpend').textContent = formatMoney(totalSpend, hideMdSpend);
+
       const chipsWrap = document.getElementById('mdMemberChips');
       chipsWrap.innerHTML = `<button class="member-chip ${mdMemberFilter === 'ALL' ? 'active' : ''}" onclick="mdMemberFilter='ALL';renderMd()">全部</button>` +
         MEMBERS.map(m => `<button class="member-chip ${mdMemberFilter === m.id ? 'active' : ''}" onclick="mdMemberFilter='${m.id}';renderMd()"><img src="${m.head}" alt="${m.name}" />${m.name}</button>`).join('');
@@ -1224,53 +1058,87 @@
       const filtered = state.orders
         .map(o => ({
           ...o,
-          matchingItems: (o.items || []).filter(it =>
-            (mdMemberFilter === 'ALL' || unitIncludes(it.unit, mdMemberFilter)) &&
-            (cat === 'ALL' || it.category === cat)
-          )
+          matchingItems: (o.items || []).filter(it => {
+            const stOk = mdSubTab === 'all' || (mdSubTab === 'received' && it.status === '已收到') || (mdSubTab === 'pending' && it.status !== '已收到');
+            const mOk = mdMemberFilter === 'ALL' || unitIncludes(it.unit, mdMemberFilter);
+            const cOk = cat === 'ALL' || it.category === cat;
+            return stOk && mOk && cOk;
+          })
         }))
         .filter(o => o.matchingItems.length > 0)
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-      const el = document.getElementById('ordersList');
-      if (!filtered.length) {
-        el.innerHTML = `<div class="empty-state glass">暫未有符合條件嘅 MD 訂單紀錄 🛍️</div>`;
-        return;
-      }
+      const listEl = document.getElementById('mPanel-list');
+      listEl.innerHTML = !filtered.length
+        ? `<div class="empty-state glass">暫未有符合條件嘅 MD 紀錄，撳「＋ 新增 MD 訂單」開始記錄 🛍️</div>`
+        : filtered.map(o => {
+            const sub = (o.items || []).reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
+            const tot = sub + Number(o.shipping || 0);
+            return `<div class="order-card glass">
+              <div class="order-header">
+                <div>
+                  <div class="record-title">${escapeHtml(o.title)}</div>
+                  <div class="record-meta">日期：${escapeHtml(o.date)} ｜ 渠道：${escapeHtml(o.channel || '—')} ｜ 運費：${formatMoney(o.shipping, hideMdSpend)} ｜ 整單：<strong>${formatMoney(tot, hideMdSpend)}</strong></div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn" onclick="openOrderModal('${o.id}')">編輯</button>
+                  <button class="btn btn-danger" onclick="deleteOrder('${o.id}')">刪除</button>
+                </div>
+              </div>
+              ${o.matchingItems.map(it => {
+                const origIdx = o.items.indexOf(it);
+                const checked = it.status === '已收到';
+                return `<div class="order-item-row ${checked ? 'is-received' : ''}">
+                  <input type="checkbox" class="item-check" ${checked ? 'checked' : ''} onchange="toggleItemReceived('${o.id}', ${origIdx}, this.checked)" title="剔選標記為已收貨" />
+                  <div class="item-name-cell"><span class="item-icons">${renderUnitIcons(it.unit)}</span><span>${escapeHtml(it.name)}</span></div>
+                  <div style="color:var(--text-sub);">${escapeHtml(unitLabel(it.unit))} · ${escapeHtml(it.category)}</div>
+                  <div>×${Number(it.qty || 1)}</div>
+                  <div>${formatMoney(it.price, hideMdSpend)}</div>
+                  <div><span class="badge ${checked ? 'badge-ok' : it.status === '預購中' ? 'badge-warn' : 'badge-wait'}">${escapeHtml(it.status)}</span></div>
+                </div>`;
+              }).join('')}
+            </div>`;
+          }).join('');
 
-      el.innerHTML = filtered.map(o => {
-        const sub = (o.items || []).reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
-        const total = sub + Number(o.shipping || 0);
-        return `
-          <div class="order-card glass">
-            <div class="order-header">
-              <div>
-                <div class="record-title">${escapeHtml(o.title)}</div>
-                <div class="record-meta">日期：${escapeHtml(o.date)} ｜ 渠道：${escapeHtml(o.channel || '—')} ｜ 運費：${formatMoney(o.shipping, hideMdSpend)} ｜ 整單：<strong>${formatMoney(total, hideMdSpend)}</strong></div>
-              </div>
-              <div style="display:flex;gap:6px;">
-                <button class="btn" onclick="openOrderModal('${o.id}')">編輯</button>
-                <button class="btn btn-danger" onclick="deleteOrder('${o.id}')">刪除</button>
-              </div>
-            </div>
-            ${o.matchingItems.map(it => `
-              <div class="order-item-row">
-                <div class="item-name-cell"><span class="item-icons">${renderUnitIcons(it.unit)}</span><span>${escapeHtml(it.name)}</span></div>
-                <div style="color:var(--text-sub);">${escapeHtml(unitLabel(it.unit))} · ${escapeHtml(it.category)}</div>
-                <div>×${Number(it.qty || 1)}</div>
-                <div>${formatMoney(it.price, hideMdSpend)}</div>
-                <div><span class="badge ${it.status === '已收到' ? 'badge-ok' : it.status === '預購中' ? 'badge-warn' : 'badge-wait'}">${escapeHtml(it.status)}</span></div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }).join('');
+      const mCounts = {}, catCounts = {};
+      state.orders.forEach(o => (o.items || []).forEach(it => {
+        const q = Number(it.qty || 1);
+        mCounts[it.unit] = (mCounts[it.unit] || 0) + q;
+        catCounts[it.category] = (catCounts[it.category] || 0) + q;
+      }));
+      const rankHtml = (obj, withIcon) => Object.entries(obj).sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `<div class="rank-row"><div class="rank-left">${withIcon ? renderUnitIcons(k) : '📦'} <span>${escapeHtml(withIcon ? unitLabel(k) : k)}</span></div><strong>${v} 件</strong></div>`).join('')
+        || `<div style="font-size:0.84rem;color:var(--text-sub);">暫無數據</div>`;
+      document.getElementById('mPanel-stats').innerHTML = `<div class="cards-list">
+        <div class="record-card glass"><h3 style="color:var(--sapphire-dark);margin-bottom:8px;">💙 成員 / 小分隊排行</h3>${rankHtml(mCounts, true)}</div>
+        <div class="record-card glass"><h3 style="color:var(--sapphire-dark);margin-bottom:8px;">🏷️ 周邊分類排行</h3>${rankHtml(catCounts, false)}</div>
+      </div>`;
+
+      const byYr = {};
+      state.orders.forEach(o => { const y = (o.date || '未知').slice(0, 4); (byYr[y] ||= []).push(o); });
+      document.getElementById('mPanel-review').innerHTML = Object.keys(byYr).length
+        ? Object.entries(byYr).sort((a, b) => b[0].localeCompare(a[0])).map(([y, arr]) => {
+            let rec = 0, pen = 0, sp = 0;
+            arr.forEach(o => {
+              sp += Number(o.shipping || 0);
+              (o.items || []).forEach(it => {
+                const q = Number(it.qty || 1);
+                sp += Number(it.price || 0) * q;
+                if (it.status === '已收到') rec += q; else pen += q;
+              });
+            });
+            return `<div class="record-card glass" style="margin-bottom:10px;">
+              <h3 style="color:var(--sapphire-dark);">🎉 ${y} 年 MD 年度回顧</h3>
+              <p style="font-size:0.9rem;">訂單：<strong>${arr.length} 張</strong> ｜ 已收貨：<strong>${rec} 件</strong> ｜ 待收貨：<strong>${pen} 件</strong> ｜ 總花費：<strong>${formatMoney(sp, hideMdSpend)}</strong></p>
+            </div>`;
+          }).join('')
+        : `<div class="empty-state glass">有落單紀錄就會自動產生 MD 年度回顧 🎉</div>`;
     }
 
-    // ========= CRUD: Concerts =========
+    // ===== CRUD CONCERTS =====
     function openConcertModal(id = '') {
-      const unitSel = document.getElementById('cUnit');
-      unitSel.innerHTML = ALL_UNIT_OPTIONS.map(o => `<option value="${o.id}">${o.label}</option>`).join('');
+      const sel = document.getElementById('cUnit');
+      sel.innerHTML = ALL_UNIT_OPTIONS.map(o => `<option value="${o.id}">${o.label}</option>`).join('');
       document.getElementById('cId').value = id;
       document.getElementById('cPosterFile').value = '';
       if (id) {
@@ -1298,9 +1166,8 @@
       e.preventDefault();
       const id = document.getElementById('cId').value || ('c_' + Date.now());
       const existing = state.concerts.find(x => x.id === id);
-      const fileInput = document.getElementById('cPosterFile');
-
-      const finalize = (posterData) => {
+      const file = document.getElementById('cPosterFile').files[0];
+      const done = (poster) => {
         const rec = {
           id,
           title: document.getElementById('cTitle').value.trim(),
@@ -1311,32 +1178,24 @@
           seat: document.getElementById('cSeat').value.trim(),
           price: Number(document.getElementById('cPrice').value || 0),
           notes: document.getElementById('cNotes').value.trim(),
-          poster: posterData !== undefined ? posterData : (existing?.poster || '')
+          poster: poster !== undefined ? poster : (existing?.poster || '')
         };
         const idx = state.concerts.findIndex(x => x.id === id);
         if (idx >= 0) state.concerts[idx] = rec; else state.concerts.push(rec);
-        saveState();
-        closeModal('concertModal');
-        renderAll();
+        saveState(); closeModal('concertModal'); renderAll();
       };
-
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = () => finalize(reader.result);
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        finalize(undefined);
-      }
+      if (file) {
+        const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(file);
+      } else done(undefined);
     }
 
     function deleteConcert(id) {
       if (!confirm('確定刪除呢場演唱會紀錄？')) return;
       state.concerts = state.concerts.filter(x => x.id !== id);
-      saveState();
-      renderAll();
+      saveState(); renderAll();
     }
 
-    // ========= CRUD: MD Orders =========
+    // ===== CRUD ORDERS =====
     function openOrderModal(id = '') {
       document.getElementById('oId').value = id;
       const box = document.getElementById('editorItemsContainer');
@@ -1382,7 +1241,7 @@
     function saveOrder(e) {
       e.preventDefault();
       const rows = Array.from(document.querySelectorAll('#editorItemsContainer .editor-item-row'));
-      if (!rows.length) return alert('請最少新增一個細項 Item！');
+      if (!rows.length) return alert('請最少新增一個 Item！');
       const items = rows.map(r => ({
         name: r.querySelector('.it-name').value.trim(),
         unit: r.querySelector('.it-unit').value,
@@ -1403,19 +1262,24 @@
       };
       const idx = state.orders.findIndex(x => x.id === id);
       if (idx >= 0) state.orders[idx] = rec; else state.orders.push(rec);
-      saveState();
-      closeModal('orderModal');
-      renderAll();
+      saveState(); closeModal('orderModal'); renderAll();
     }
 
     function deleteOrder(id) {
       if (!confirm('確定刪除呢張 MD 訂單？')) return;
       state.orders = state.orders.filter(x => x.id !== id);
-      saveState();
-      renderAll();
+      saveState(); renderAll();
     }
 
-    // ========= Settings & Year Review & Backup =========
+    function toggleItemReceived(orderId, itemIndex, isChecked) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order || !order.items || !order.items[itemIndex]) return;
+      order.items[itemIndex].status = isChecked ? '已收到' : '預購中';
+      saveState();
+      renderMd();
+    }
+
+    // ===== SETTINGS & BACKUP =====
     function openSettingsModal() {
       const s = state.settings;
       document.getElementById('sTitle').value = s.title || '';
@@ -1448,51 +1312,17 @@
 
       const bgFile = document.getElementById('sBgFile').files[0];
       const coverFile = document.getElementById('sCoverBgFile').files[0];
-
-      const readFile = (file) => new Promise((resolve) => {
-        if (!file) return resolve(null);
-        const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.readAsDataURL(file);
-      });
+      const readFile = (f) => new Promise(res => { if (!f) return res(null); const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
 
       Promise.all([readFile(bgFile), readFile(coverFile)]).then(([bgData, coverData]) => {
         if (bgData) s.customBg = bgData;
-        if (coverData) {
-          s.customCoverBg = coverData;
-          s.coverBgMode = 'custom';
-        }
-        saveState();
-        closeModal('settingsModal');
-        renderAll();
+        if (coverData) { s.customCoverBg = coverData; s.coverBgMode = 'custom'; }
+        saveState(); closeModal('settingsModal'); renderAll();
       });
     }
 
-    function clearCustomBg() {
-      state.settings.customBg = '';
-      saveState();
-      applySettings();
-    }
-
-    function clearCoverBg() {
-      state.settings.customCoverBg = '';
-      if (state.settings.coverBgMode === 'custom') state.settings.coverBgMode = 'same';
-      saveState();
-      applySettings();
-    }
-
-    function openYearReview() {
-      const year = String(new Date().getFullYear());
-      const cYear = state.concerts.filter(c => !isUpcoming(c.date) && (c.date || '').startsWith(year));
-      const oYear = state.orders.filter(o => (o.date || '').startsWith(year));
-      const itemsCount = oYear.reduce((s, o) => s + (o.items || []).reduce((ss, it) => ss + Number(it.qty || 1), 0), 0);
-      document.getElementById('yearReviewContent').innerHTML = `
-        <p><strong>${year} 年追星總結 💙</strong></p>
-        <p>🎤 共完成觀看：<strong>${cYear.length} 場</strong> 演唱會</p>
-        <p>🛍️ 共落單：<strong>${oYear.length} 張</strong> MD 訂單（合計 <strong>${itemsCount} 件</strong> 周邊）</p>
-      `;
-      openModal('yearReviewModal');
-    }
+    function clearCustomBg() { state.settings.customBg = ''; saveState(); applySettings(); }
+    function clearCoverBg() { state.settings.customCoverBg = ''; if (state.settings.coverBgMode === 'custom') state.settings.coverBgMode = 'same'; saveState(); applySettings(); }
 
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -1504,34 +1334,22 @@
     }
 
     function importData(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
         try {
-          const p = JSON.parse(reader.result);
+          const p = JSON.parse(r.result);
           if (Array.isArray(p.concerts) && Array.isArray(p.orders)) {
-            state = {
-              settings: { ...defaultState().settings, ...(p.settings || {}) },
-              concerts: p.concerts,
-              orders: p.orders
-            };
-            saveState();
-            closeModal('backupModal');
-            renderAll();
-            alert('備份匯入成功！💙');
+            state = { settings: { ...defaultState().settings, ...(p.settings || {}) }, concerts: p.concerts, orders: p.orders };
+            saveState(); closeModal('backupModal'); renderAll(); alert('備份匯入成功！💙');
           } else alert('檔案格式唔啱。');
-        } catch {
-          alert('讀取檔案失敗。');
-        }
+        } catch { alert('讀取檔案失敗。'); }
       };
-      reader.readAsText(file);
-      e.target.value = '';
+      r.readAsText(file); e.target.value = '';
     }
 
-    // Init
     applySettings();
-    updateCoverCount();
+    document.getElementById('coverCount').textContent = `已完成 ${state.concerts.filter(c => !isUpcoming(c.date)).length} 場回憶`;
   </script>
 </body>
 </html>
