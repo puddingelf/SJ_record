@@ -204,7 +204,7 @@
       font-size: 0.78rem; color: var(--text-sub);
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;
     }
-    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--sapphire-dark); }
+    .stat-value { font-size: 1.32rem; font-weight: 800; color: var(--sapphire-dark); word-break: break-word; }
     .eye-btn { border: none; background: transparent; cursor: pointer; font-size: 1rem; padding: 2px 5px; }
 
     .countdown-card {
@@ -604,8 +604,17 @@
             <input type="text" id="cSeat" placeholder="例如：VIP B區" />
           </div>
           <div class="form-group">
-            <label>票價 (<span class="curLabel">HK$</span>)</label>
-            <input type="number" id="cPrice" min="0" step="0.01" value="0" />
+            <label>票價 &amp; 貨幣</label>
+            <div style="display:flex;gap:6px;min-width:0;max-width:100%;">
+              <select id="cCurrency" style="width:88px;flex-shrink:0;">
+                <option value="HK$">HK$</option>
+                <option value="NT$">NT$</option>
+                <option value="₩">₩</option>
+                <option value="¥">¥</option>
+                <option value="US$">US$</option>
+              </select>
+              <input type="number" id="cPrice" min="0" step="0.01" value="0" style="flex:1;min-width:0;" />
+            </div>
           </div>
           <div class="form-group full">
             <label>海報 / 票根圖片（選填，留空則自動顯示 SJ 全隊相或成員公仔）</label>
@@ -646,10 +655,20 @@
             <input type="text" id="oChannel" placeholder="Weverse Shop / 場販 / 代購" />
           </div>
           <div class="form-group">
-            <label>運費 (<span class="curLabel">HK$</span>)</label>
-            <input type="number" id="oShipping" min="0" step="0.01" value="0" />
+            <label>訂單貨幣</label>
+            <select id="oCurrency">
+              <option value="HK$">HK$ (港幣)</option>
+              <option value="NT$">NT$ (台幣)</option>
+              <option value="₩">₩ (韓元)</option>
+              <option value="¥">¥ (日圓)</option>
+              <option value="US$">US$ (美元)</option>
+            </select>
           </div>
           <div class="form-group">
+            <label>運費</label>
+            <input type="number" id="oShipping" min="0" step="0.01" value="0" />
+          </div>
+          <div class="form-group full">
             <label>備註</label>
             <input type="text" id="oNotes" placeholder="選填" />
           </div>
@@ -679,10 +698,11 @@
         <p><strong>1. 兩個大 Tab：</strong>上方可隨時切換「<strong>演唱會</strong>」同「<strong>周邊 / MD</strong>」。</p>
         <p><strong>2. 年度回顧：</strong>喺頂部工具列撳「<strong>🎉 年度回顧</strong>」，入到去可以切換睇 <strong>演唱會回顧</strong> 或 <strong>MD 回顧</strong>。</p>
         <p><strong>3. MD 一鍵收貨：</strong>每個細項前面都有個剔選格，剔選即自動轉為「<strong>已收到</strong>」，取消即返去「<strong>待收貨</strong>」。</p>
-        <p><strong>4. 自動分類 Upcoming：</strong>演唱會日期大於今日就會自動放入「Upcoming」並顯示倒數橫幅。</p>
-        <p><strong>5. 總花費私隱保護：</strong>預設以 <code>****</code> 遮住，撳眼仔掣先顯示銀碼。</p>
-        <p><strong>6. 右下角小助手：</strong>可於「⚙️ 設定」揀指定成員，亦可以直接撳公仔切換。</p>
-        <p><strong>7. 備份與轉機：</strong>資料只儲於你部裝置瀏覽器入面，建議定期撳「💾 匯出 / 匯入」下載 <code>.json</code> 備份。</p>
+        <p><strong>4. 多貨幣支援：</strong>每場演唱會同每張 MD 訂單都可以獨立揀貨幣，總花費會自動按貨幣分開計算。</p>
+        <p><strong>5. 自動分類 Upcoming：</strong>演唱會日期大於今日就會自動放入「Upcoming」並顯示倒數橫幅。</p>
+        <p><strong>6. 總花費私隱保護：</strong>預設以 <code>****</code> 遮住，撳眼仔掣先顯示銀碼。</p>
+        <p><strong>7. 右下角小助手：</strong>可於「⚙️ 設定」揀指定成員，亦可以直接撳公仔切換。</p>
+        <p><strong>8. 備份與轉機：</strong>資料只儲於你部裝置瀏覽器入面，建議定期撳「💾 匯出 / 匯入」下載 <code>.json</code> 備份。</p>
       </div>
       <div class="modal-actions">
         <button class="btn btn-primary" onclick="closeModal('helpModal')">明啦！關閉</button>
@@ -728,13 +748,13 @@
           </select>
         </div>
         <div class="form-group">
-          <label>預設貨幣</label>
+          <label>預設貨幣（新增紀錄時自動選取）</label>
           <select id="sCurrency">
             <option value="HK$">HK$ (港幣)</option>
             <option value="NT$">NT$ (台幣)</option>
-            <option value="KRW">₩ (韓元)</option>
-            <option value="JPY">¥ (日圓)</option>
-            <option value="USD">US$ (美元)</option>
+            <option value="₩">₩ (韓元)</option>
+            <option value="¥">¥ (日圓)</option>
+            <option value="US$">US$ (美元)</option>
           </select>
         </div>
         <div class="form-group">
@@ -886,10 +906,17 @@
     const unitIncludes = (u, m) => u === m || Boolean(SUBUNITS[u]?.members.includes(m));
     const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    function formatMoney(num, hidden) {
-      const cur = state.settings.currency || 'HK$';
+    function formatMoney(num, hidden, currency) {
+      const cur = currency || state.settings.currency || 'HK$';
       if (hidden) return `${cur}****`;
       return `${cur} ${Number(num || 0).toLocaleString('en-HK', { maximumFractionDigits: 2 })}`;
+    }
+
+    function formatMultiCurrency(totalsObj, hidden) {
+      const entries = Object.entries(totalsObj).filter(([, v]) => v > 0);
+      if (!entries.length) return formatMoney(0, hidden);
+      if (hidden) return entries.map(([c]) => `${c}****`).join(' / ');
+      return entries.map(([c, v]) => formatMoney(v, false, c)).join(' + ');
     }
 
     function renderUnitIcons(unitId) {
@@ -906,7 +933,6 @@
       document.getElementById('coverTitle').textContent = s.title || '我的追星紀錄';
       document.getElementById('appTitle').textContent = s.title || '我的追星紀錄';
       document.title = s.tabTitle || s.title || 'SUPER JUNIOR 追星紀錄';
-      document.querySelectorAll('.curLabel').forEach(el => el.textContent = s.currency || 'HK$');
       document.getElementById('concertSpendCard').classList.toggle('hidden', !s.showSpendCard);
       document.getElementById('mdSpendCard').classList.toggle('hidden', !s.showSpendCard);
 
@@ -1019,11 +1045,16 @@
     function renderConcerts() {
       const doneList = state.concerts.filter(c => !isUpcoming(c.date));
       const upList = state.concerts.filter(c => isUpcoming(c.date));
-      const totalSpend = doneList.reduce((s, c) => s + Number(c.price || 0), 0);
+
+      const totals = {};
+      doneList.forEach(c => {
+        const cur = c.currency || state.settings.currency || 'HK$';
+        totals[cur] = (totals[cur] || 0) + Number(c.price || 0);
+      });
 
       document.getElementById('statWatched').textContent = `${doneList.length} 場`;
       document.getElementById('upcomingCount').textContent = upList.length;
-      document.getElementById('statConcertSpend').textContent = formatMoney(totalSpend, hideConcertSpend);
+      document.getElementById('statConcertSpend').textContent = formatMultiCurrency(totals, hideConcertSpend);
 
       const banner = document.getElementById('countdownBanner');
       if (!state.settings.showCountdown || !upList.length) {
@@ -1088,7 +1119,7 @@
               <div class="record-top">
                 <div>
                   <div class="record-title">${escapeHtml(c.title)}</div>
-                  <div class="record-meta">📅 ${escapeHtml(c.date)} ｜ 📍 ${escapeHtml(c.region || '—')} ${escapeHtml(c.venue || '')}<br/>💺 ${escapeHtml(c.seat || '未填座位')} ｜ 票價：${formatMoney(c.price, hideConcertSpend)}</div>
+                  <div class="record-meta">📅 ${escapeHtml(c.date)} ｜ 📍 ${escapeHtml(c.region || '—')} ${escapeHtml(c.venue || '')}<br/>💺 ${escapeHtml(c.seat || '未填座位')} ｜ 票價：${formatMoney(c.price, hideConcertSpend, c.currency)}</div>
                 </div>
                 <span class="badge ${up ? 'badge-warn' : 'badge-ok'}">${up ? 'Upcoming' : '已完成'}</span>
               </div>
@@ -1122,19 +1153,21 @@
 
     // ===== RENDER MD =====
     function renderMd() {
-      let received = 0, pending = 0, totalSpend = 0;
+      let received = 0, pending = 0;
+      const totals = {};
       state.orders.forEach(o => {
-        totalSpend += Number(o.shipping || 0);
+        const cur = o.currency || state.settings.currency || 'HK$';
+        totals[cur] = (totals[cur] || 0) + Number(o.shipping || 0);
         (o.items || []).forEach(it => {
           const q = Number(it.qty || 1);
-          totalSpend += Number(it.price || 0) * q;
+          totals[cur] = (totals[cur] || 0) + Number(it.price || 0) * q;
           if (it.status === '已收到') received += q; else pending += q;
         });
       });
 
       document.getElementById('statMdReceived').textContent = `${received} 件`;
       document.getElementById('statMdPending').textContent = `${pending} 件`;
-      document.getElementById('statMdSpend').textContent = formatMoney(totalSpend, hideMdSpend);
+      document.getElementById('statMdSpend').textContent = formatMultiCurrency(totals, hideMdSpend);
 
       const chipsWrap = document.getElementById('mdMemberChips');
       chipsWrap.innerHTML = `<button class="member-chip ${mdMemberFilter === 'ALL' ? 'active' : ''}" onclick="mdMemberFilter='ALL';renderMd()">全部</button>` +
@@ -1158,13 +1191,14 @@
       listEl.innerHTML = !filtered.length
         ? `<div class="empty-state glass">暫未有符合條件嘅 MD 紀錄，撳「＋ 新增 MD 訂單」開始記錄 🛍️</div>`
         : filtered.map(o => {
+            const cur = o.currency || state.settings.currency || 'HK$';
             const sub = (o.items || []).reduce((s, it) => s + Number(it.price || 0) * Number(it.qty || 1), 0);
             const tot = sub + Number(o.shipping || 0);
             return `<div class="order-card glass">
               <div class="order-header">
                 <div>
                   <div class="record-title">${escapeHtml(o.title)}</div>
-                  <div class="record-meta">日期：${escapeHtml(o.date)} ｜ 渠道：${escapeHtml(o.channel || '—')} ｜ 運費：${formatMoney(o.shipping, hideMdSpend)} ｜ 整單：<strong>${formatMoney(tot, hideMdSpend)}</strong></div>
+                  <div class="record-meta">日期：${escapeHtml(o.date)} ｜ 渠道：${escapeHtml(o.channel || '—')} ｜ 運費：${formatMoney(o.shipping, hideMdSpend, cur)} ｜ 整單：<strong>${formatMoney(tot, hideMdSpend, cur)}</strong></div>
                 </div>
                 <div style="display:flex;gap:6px;">
                   <button class="btn" onclick="openOrderModal('${o.id}')">編輯</button>
@@ -1179,7 +1213,7 @@
                   <div class="item-name-cell"><span class="item-icons">${renderUnitIcons(it.unit)}</span><span>${escapeHtml(it.name)}</span></div>
                   <div style="color:var(--text-sub);">${escapeHtml(unitLabel(it.unit))} · ${escapeHtml(it.category)}</div>
                   <div>×${Number(it.qty || 1)}</div>
-                  <div>${formatMoney(it.price, hideMdSpend)}</div>
+                  <div>${formatMoney(it.price, hideMdSpend, cur)}</div>
                   <div><span class="badge ${checked ? 'badge-ok' : it.status === '預購中' ? 'badge-warn' : 'badge-wait'}">${escapeHtml(it.status)}</span></div>
                 </div>`;
               }).join('')}
@@ -1218,11 +1252,15 @@
         doneList.forEach(c => { const y = (c.date || '未知').slice(0, 4); (byYr[y] ||= []).push(c); });
         body.innerHTML = Object.keys(byYr).length
           ? Object.entries(byYr).sort((a, b) => b[0].localeCompare(a[0])).map(([y, arr]) => {
-              const sp = arr.reduce((s, c) => s + Number(c.price || 0), 0);
+              const spTotals = {};
+              arr.forEach(c => {
+                const cur = c.currency || state.settings.currency || 'HK$';
+                spTotals[cur] = (spTotals[cur] || 0) + Number(c.price || 0);
+              });
               const locs = [...new Set(arr.map(c => c.region).filter(Boolean))].join('、') || '—';
               return `<div class="record-card glass" style="margin-bottom:10px;">
                 <h3 style="color:var(--sapphire-dark);">🎉 ${y} 年演唱會回顧</h3>
-                <p style="font-size:0.9rem;">共完成觀看：<strong>${arr.length} 場</strong> ｜ 去過地區：<strong>${escapeHtml(locs)}</strong> ｜ 總花費：<strong>${formatMoney(sp, hideConcertSpend)}</strong></p>
+                <p style="font-size:0.9rem;">共完成觀看：<strong>${arr.length} 場</strong> ｜ 去過地區：<strong>${escapeHtml(locs)}</strong> ｜ 總花費：<strong>${formatMultiCurrency(spTotals, hideConcertSpend)}</strong></p>
               </div>`;
             }).join('')
           : `<div class="empty-state glass">完成咗場次就會自動產生演唱會年度回顧 🎉</div>`;
@@ -1231,18 +1269,20 @@
         state.orders.forEach(o => { const y = (o.date || '未知').slice(0, 4); (byYr[y] ||= []).push(o); });
         body.innerHTML = Object.keys(byYr).length
           ? Object.entries(byYr).sort((a, b) => b[0].localeCompare(a[0])).map(([y, arr]) => {
-              let rec = 0, pen = 0, sp = 0;
+              let rec = 0, pen = 0;
+              const spTotals = {};
               arr.forEach(o => {
-                sp += Number(o.shipping || 0);
+                const cur = o.currency || state.settings.currency || 'HK$';
+                spTotals[cur] = (spTotals[cur] || 0) + Number(o.shipping || 0);
                 (o.items || []).forEach(it => {
                   const q = Number(it.qty || 1);
-                  sp += Number(it.price || 0) * q;
+                  spTotals[cur] = (spTotals[cur] || 0) + Number(it.price || 0) * q;
                   if (it.status === '已收到') rec += q; else pen += q;
                 });
               });
               return `<div class="record-card glass" style="margin-bottom:10px;">
                 <h3 style="color:var(--sapphire-dark);">🎉 ${y} 年 MD 年度回顧</h3>
-                <p style="font-size:0.9rem;">訂單：<strong>${arr.length} 張</strong> ｜ 已收貨：<strong>${rec} 件</strong> ｜ 待收貨：<strong>${pen} 件</strong> ｜ 總花費：<strong>${formatMoney(sp, hideMdSpend)}</strong></p>
+                <p style="font-size:0.9rem;">訂單：<strong>${arr.length} 張</strong> ｜ 已收貨：<strong>${rec} 件</strong> ｜ 待收貨：<strong>${pen} 件</strong> ｜ 總花費：<strong>${formatMultiCurrency(spTotals, hideMdSpend)}</strong></p>
               </div>`;
             }).join('')
           : `<div class="empty-state glass">有落單紀錄就會自動產生 MD 年度回顧 🎉</div>`;
@@ -1265,6 +1305,7 @@
         document.getElementById('cRegion').value = c.region || '';
         document.getElementById('cVenue').value = c.venue || '';
         document.getElementById('cSeat').value = c.seat || '';
+        document.getElementById('cCurrency').value = c.currency || state.settings.currency || 'HK$';
         document.getElementById('cPrice').value = c.price || 0;
         document.getElementById('cNotes').value = c.notes || '';
       } else {
@@ -1272,6 +1313,7 @@
         document.getElementById('concertForm').reset();
         document.getElementById('cUnit').value = 'SJ';
         document.getElementById('cDate').value = todayStr();
+        document.getElementById('cCurrency').value = state.settings.currency || 'HK$';
       }
       openModal('concertModal');
     }
@@ -1290,6 +1332,7 @@
           region: document.getElementById('cRegion').value.trim(),
           venue: document.getElementById('cVenue').value.trim(),
           seat: document.getElementById('cSeat').value.trim(),
+          currency: document.getElementById('cCurrency').value,
           price: Number(document.getElementById('cPrice').value || 0),
           notes: document.getElementById('cNotes').value.trim(),
           poster: poster !== undefined ? poster : (existing?.poster || '')
@@ -1321,6 +1364,7 @@
         document.getElementById('oTitle').value = o.title || '';
         document.getElementById('oDate').value = o.date || '';
         document.getElementById('oChannel').value = o.channel || '';
+        document.getElementById('oCurrency').value = o.currency || state.settings.currency || 'HK$';
         document.getElementById('oShipping').value = o.shipping || 0;
         document.getElementById('oNotes').value = o.notes || '';
         (o.items || []).forEach(it => addEditorItemRow(it));
@@ -1328,6 +1372,7 @@
         document.getElementById('orderModalTitle').textContent = '新增 MD 訂單';
         document.getElementById('orderForm').reset();
         document.getElementById('oDate').value = todayStr();
+        document.getElementById('oCurrency').value = state.settings.currency || 'HK$';
         addEditorItemRow();
       }
       openModal('orderModal');
@@ -1370,6 +1415,7 @@
         title: document.getElementById('oTitle').value.trim(),
         date: document.getElementById('oDate').value,
         channel: document.getElementById('oChannel').value.trim(),
+        currency: document.getElementById('oCurrency').value,
         shipping: Number(document.getElementById('oShipping').value || 0),
         notes: document.getElementById('oNotes').value.trim(),
         items,
